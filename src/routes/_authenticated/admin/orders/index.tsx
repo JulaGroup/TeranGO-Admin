@@ -1182,22 +1182,6 @@ function OrdersPage() {
                         }
                         height={260}
                       />
-                      <div className="text-muted-foreground mt-1 text-xs flex flex-wrap gap-x-4">
-                        {selectedOrder.vendor?.latitude != null && (
-                          <span>
-                            🏪 From:{" "}
-                            {Number(selectedOrder.vendor.latitude).toFixed(6)},{" "}
-                            {Number(selectedOrder.vendor.longitude).toFixed(6)}
-                          </span>
-                        )}
-                        {selectedOrder.customerLatitude != null && (
-                          <span>
-                            📍 To:{" "}
-                            {Number(selectedOrder.customerLatitude).toFixed(6)},{" "}
-                            {Number(selectedOrder.customerLongitude).toFixed(6)}
-                          </span>
-                        )}
-                      </div>
                     </div>
                   )}
                 </div>
@@ -1205,8 +1189,8 @@ function OrdersPage() {
 
               {/* Gift Recipient */}
               {selectedOrder.isGiftOrder && (
-                <div className="rounded-lg border border-pink-200 bg-gradient-to-r from-pink-50 to-rose-50 p-3">
-                  <p className="text-xs font-medium text-pink-700 uppercase tracking-wide mb-2 flex items-center gap-2">
+                <div className="rounded-lg border border-pink-200 bg-gradient-to-r from-pink-50 to-rose-50 p-3 dark:border-pink-500/30 dark:from-pink-500/10 dark:to-rose-500/10">
+                  <p className="text-xs font-medium text-pink-700 uppercase tracking-wide mb-2 flex items-center gap-2 dark:text-pink-300">
                     <Gift className="h-3.5 w-3.5" />
                     Gift Recipient
                   </p>
@@ -1571,7 +1555,7 @@ function OrdersPage() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="w-full mt-2 border-slate-300 text-slate-700 hover:bg-slate-50"
+                      className="w-full mt-2 border-slate-300 text-slate-700 hover:bg-slate-50 dark:border-slate-500/30 dark:text-slate-300 dark:hover:bg-slate-500/10"
                       onClick={() => {
                         setRefundAmount(String(selectedOrder.totalAmount ?? ""));
                         setCancelOrderOnRefund(false);
@@ -1597,12 +1581,6 @@ function OrdersPage() {
                       {selectedOrder.orderType || "DELIVERY"}
                     </span>
                   </div>
-                </div>
-                <div className="rounded-lg border p-3 space-y-1">
-                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                    Order Status
-                  </p>
-                  {getStatusBadge(selectedOrder.status)}
                 </div>
               </div>
 
@@ -1634,7 +1612,7 @@ function OrdersPage() {
               <Button
                 variant="outline"
                 size="sm"
-                className="w-full border-orange-300 text-orange-700 hover:bg-orange-50"
+                className="w-full border-orange-300 text-orange-700 hover:bg-orange-50 dark:border-orange-500/30 dark:text-orange-400 dark:hover:bg-orange-500/10"
                 onClick={() => {
                   setNotifyTitle("Delivery Update");
                   setNotifyMessage("");
@@ -1683,6 +1661,22 @@ function OrdersPage() {
                   </div>
                 </div>
               )}
+
+              {/* No driver yet — assign one (works from this detail view, incl. mobile) */}
+              {!selectedOrder.driver &&
+                selectedOrder.orderType !== "PICKUP" &&
+                !["DELIVERED", "CANCELLED"].includes(selectedOrder.status) && (
+                  <Button
+                    className="w-full"
+                    onClick={() => {
+                      setIsDetailsOpen(false);
+                      handleAssignDriverClick(selectedOrder);
+                    }}
+                  >
+                    <Truck className="mr-2 h-4 w-4" />
+                    Assign Driver
+                  </Button>
+                )}
 
               {/* Status Update */}
               {(() => {
