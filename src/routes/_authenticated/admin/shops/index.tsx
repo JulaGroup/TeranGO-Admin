@@ -69,6 +69,7 @@ import {
 } from "@/components/ui/select";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
 import { TopNav } from "@/components/layout/top-nav";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { ThemeSwitch } from "@/components/theme-switch";
@@ -299,20 +300,16 @@ function ShopsPage() {
       </Header>
       <Main>
         <div className="space-y-6">
-          {/* Header */}
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight">Shops</h1>
-              <p className="text-muted-foreground text-sm mt-1">
-                Manage all shops on the platform
-              </p>
-            </div>
-            <div className="flex gap-2">
+          <PageHeader
+            title="Shops"
+            description="Manage all shops on the platform"
+            icon={Package}
+            actions={
               <Button variant="outline" size="sm" className="shadow-sm" onClick={() => refetch()}>
                 <RefreshCw className="mr-2 h-4 w-4" /> Refresh
               </Button>
-            </div>
-          </div>
+            }
+          />
 
           {/* Stats */}
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">

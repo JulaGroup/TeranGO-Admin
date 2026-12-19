@@ -20,11 +20,13 @@ import {
   Star,
   Briefcase,
   FileDown,
+  ClipboardList,
 } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { Badge } from "@/components/ui/badge";
@@ -306,17 +308,11 @@ function VendorApplicationsPage() {
 
       <Main>
       <div className="container mx-auto space-y-6">
-        {/* Header */}
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">
-              Vendor Applications
-            </h1>
-            <p className="text-muted-foreground text-sm mt-1">
-              Review and manage new vendor partnerships.
-            </p>
-          </div>
-          <div className="flex gap-2">
+        <PageHeader
+          title="Vendor Applications"
+          description="Review and manage new vendor partnerships."
+          icon={ClipboardList}
+          actions={
             <Button
               onClick={() => refetch()}
               variant="outline"
@@ -327,8 +323,8 @@ function VendorApplicationsPage() {
               <RefreshCw className={cn("mr-2 h-4 w-4", isLoading && "animate-spin")} />
               Refresh
             </Button>
-          </div>
-        </div>
+          }
+        />
 
         {/* Stats */}
         <div className="grid grid-cols-2 gap-4 md:grid-cols-5">

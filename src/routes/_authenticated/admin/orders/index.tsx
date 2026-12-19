@@ -38,6 +38,8 @@ import type { Order, Driver } from "@/lib/types";
 import { OrderLocationMap } from "@/components/order-location-map";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { ThemeSwitch } from "@/components/theme-switch";
 
@@ -328,6 +330,7 @@ function OrdersPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+  const [statusConfirm, setStatusConfirm] = useState<any>(null);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [isAssignDriverOpen, setIsAssignDriverOpen] = useState(false);
   const [selectedDriverId, setSelectedDriverId] = useState("");
@@ -715,15 +718,11 @@ function OrdersPage() {
 
       <Main>
     <div className="space-y-6">
-      {/* Page Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Orders</h1>
-          <p className="text-muted-foreground text-sm mt-1">
-            Track and manage all customer orders
-          </p>
-        </div>
-        <div className="flex gap-2">
+      <PageHeader
+        title="Orders"
+        description="Track and manage all customer orders"
+        icon={ShoppingCart}
+        actions={
           <Button
             onClick={() => refetch()}
             variant="outline"
@@ -735,8 +734,8 @@ function OrdersPage() {
             />
             Refresh
           </Button>
-        </div>
-      </div>
+        }
+      />
 
       {/* Stats Cards */}
       <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-5">
@@ -1846,15 +1845,14 @@ function OrdersPage() {
                         and driver.
                       </p>
                       <button
-                        onClick={() => {
-                          if (
-                            window.confirm(
-                              "Mark this order as delivered? This sends a push notification to the customer and driver.",
-                            )
-                          ) {
-                            handleStatusUpdate("DELIVERED");
-                          }
-                        }}
+                        onClick={() =>
+                          setStatusConfirm({
+                            status: "DELIVERED",
+                            title: "Mark order as delivered?",
+                            desc: "This sends a push notification to the customer and driver.",
+                            confirmText: "Mark delivered",
+                          })
+                        }
                         disabled={updateStatusMutation.isPending}
                         className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold border border-amber-400 bg-amber-500 text-white hover:bg-amber-600 transition-all disabled:opacity-50"
                       >
@@ -1889,15 +1887,15 @@ function OrdersPage() {
                         vendor/driver flow.
                       </p>
                       <button
-                        onClick={() => {
-                          if (
-                            window.confirm(
-                              "Cancel this order? It's already been refunded — this just stops it from progressing any further.",
-                            )
-                          ) {
-                            handleStatusUpdate("CANCELLED");
-                          }
-                        }}
+                        onClick={() =>
+                          setStatusConfirm({
+                            status: "CANCELLED",
+                            title: "Cancel this order?",
+                            desc: "It's already been refunded — this just stops it from progressing any further.",
+                            confirmText: "Cancel order",
+                            destructive: true,
+                          })
+                        }
                         disabled={updateStatusMutation.isPending}
                         className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold border border-red-400 bg-red-600 text-white hover:bg-red-700 transition-all disabled:opacity-50"
                       >
@@ -2382,6 +2380,20 @@ function OrdersPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <ConfirmDialog
+        open={!!statusConfirm}
+        onOpenChange={(open) => !open && setStatusConfirm(null)}
+        title={statusConfirm?.title ?? ""}
+        desc={statusConfirm?.desc ?? ""}
+        destructive={statusConfirm?.destructive}
+        confirmText={statusConfirm?.confirmText}
+        isLoading={updateStatusMutation.isPending}
+        handleConfirm={() => {
+          if (statusConfirm) handleStatusUpdate(statusConfirm.status);
+          setStatusConfirm(null);
+        }}
+      />
     </div>
       </Main>
     </>
