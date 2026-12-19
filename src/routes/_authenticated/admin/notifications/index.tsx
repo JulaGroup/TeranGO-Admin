@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Bell, CheckCheck, Trash2 } from "lucide-react";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { ThemeSwitch } from "@/components/theme-switch";
 
@@ -31,37 +32,37 @@ function NotificationsPage() {
 
       <Main>
         <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Notifications</h1>
-          <p className="text-muted-foreground text-sm mt-1">
-            {unreadCount > 0
-              ? `${unreadCount} unread notification${unreadCount !== 1 ? "s" : ""}`
-              : "All caught up"}
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => markAllRead()}
-            disabled={unreadCount === 0}
-          >
-            <CheckCheck className="mr-1.5 h-4 w-4" />
-            Mark all read
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => clearAll()}
-            disabled={notifications.length === 0}
-          >
-            <Trash2 className="mr-1.5 h-4 w-4" />
-            Clear all
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        title="Notifications"
+        description={
+          unreadCount > 0
+            ? `${unreadCount} unread notification${unreadCount !== 1 ? "s" : ""}`
+            : "All caught up"
+        }
+        icon={Bell}
+        actions={
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => markAllRead()}
+              disabled={unreadCount === 0}
+            >
+              <CheckCheck className="mr-1.5 h-4 w-4" />
+              Mark all read
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => clearAll()}
+              disabled={notifications.length === 0}
+            >
+              <Trash2 className="mr-1.5 h-4 w-4" />
+              Clear all
+            </Button>
+          </div>
+        }
+      />
 
       {/* Notifications list */}
       {notifications.length === 0 ? (

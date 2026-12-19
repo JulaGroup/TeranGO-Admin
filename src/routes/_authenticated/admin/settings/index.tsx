@@ -7,9 +7,11 @@ import {
   Wrench,
   Megaphone,
   ChevronRight,
+  Settings,
   type LucideIcon,
 } from "lucide-react";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
 import { Header } from "@/components/layout/header";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { Search } from "@/components/search";
@@ -100,15 +102,11 @@ function SettingsPage() {
 
       <Main>
         <div className="space-y-6">
-          {/* Header */}
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight">Settings</h1>
-              <p className="text-muted-foreground text-sm mt-1">
-                Configure delivery, storefront, and system settings for TeranGO.
-              </p>
-            </div>
-          </div>
+          <PageHeader
+            title="Settings"
+            description="Configure delivery, storefront, and system settings for TeranGO."
+            icon={Settings}
+          />
 
           {/* Settings Grid */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

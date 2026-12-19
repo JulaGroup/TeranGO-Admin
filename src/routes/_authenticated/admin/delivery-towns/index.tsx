@@ -4,6 +4,8 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { adminApi } from "@/lib/api";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import { TopNav } from "@/components/layout/top-nav";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { ThemeSwitch } from "@/components/theme-switch";
@@ -51,6 +53,7 @@ function DeliveryTownsPage() {
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [editingTown, setEditingTown] = useState<DeliveryTown | null>(null);
   const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number } | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<{ id: string; name: string } | null>(null);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -233,9 +236,7 @@ function DeliveryTownsPage() {
   };
 
   const handleDelete = (id: string, name: string) => {
-    if (window.confirm(`Are you sure you want to delete "${name}"?`)) {
-      deleteMutation.mutate(id);
-    }
+    setDeleteTarget({ id, name });
   };
 
   const getZoneBadgeColor = (zone: string) => {
@@ -278,21 +279,17 @@ function DeliveryTownsPage() {
 
       <Main>
         <div className="space-y-6">
-          {/* Header */}
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight">
-                Delivery Towns
-              </h1>
-              <p className="text-muted-foreground text-sm mt-1">
-                Manage delivery locations for "Order for someone else" feature
-              </p>
-            </div>
-            <Button onClick={() => { resetForm(); setIsCreateOpen(true); }}>
-              <Plus className="mr-2 h-4 w-4" />
-              Add New Town
-            </Button>
-          </div>
+          <PageHeader
+            title="Delivery Towns"
+            description='Manage delivery locations for "Order for someone else" feature'
+            icon={MapPin}
+            actions={
+              <Button onClick={() => { resetForm(); setIsCreateOpen(true); }}>
+                <Plus className="mr-2 h-4 w-4" />
+                Add New Town
+              </Button>
+            }
+          />
 
           {/* Filters */}
           <Card className="shadow-sm">
@@ -628,6 +625,28 @@ function DeliveryTownsPage() {
           </div>
         </DialogContent>
       </Dialog>
+
+      <ConfirmDialog
+        open={!!deleteTarget}
+        onOpenChange={(open) => !open && setDeleteTarget(null)}
+        title="Delete delivery town?"
+        desc={
+          <>
+            This will permanently remove{" "}
+            <span className="font-medium text-foreground">
+              {deleteTarget?.name}
+            </span>
+            . This cannot be undone.
+          </>
+        }
+        destructive
+        confirmText="Delete"
+        isLoading={deleteMutation.isPending}
+        handleConfirm={() => {
+          if (deleteTarget) deleteMutation.mutate(deleteTarget.id);
+          setDeleteTarget(null);
+        }}
+      />
     </>
   );
 }

@@ -15,6 +15,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { toast } from "sonner";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
 import { Header } from "@/components/layout/header";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { Search } from "@/components/search";
@@ -338,17 +339,14 @@ function DeliverySettingsPage() {
       </Header>
 
       <Main>
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">
-              Delivery Settings
-            </h1>
-            <p className="text-muted-foreground text-sm mt-1">
-              Configure delivery fees, service charges, and driver commissions
-            </p>
-          </div>
-          <div className="flex gap-2">
-            {isEditing ? (
+        <div className="mb-6">
+          <PageHeader
+            title="Delivery Settings"
+            description="Configure delivery fees, service charges, and driver commissions"
+            icon={DollarSign}
+            actions={
+              <div className="flex gap-2">
+                {isEditing ? (
               <>
                 <Button variant="outline" onClick={handleCancel}>
                   Cancel
@@ -365,10 +363,12 @@ function DeliverySettingsPage() {
                   Save Changes
                 </Button>
               </>
-            ) : (
-              <Button onClick={handleEdit}>Edit Settings</Button>
-            )}
-          </div>
+                ) : (
+                  <Button onClick={handleEdit}>Edit Settings</Button>
+                )}
+              </div>
+            }
+          />
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">

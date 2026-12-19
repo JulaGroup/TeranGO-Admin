@@ -15,6 +15,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { toast } from "sonner";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
 import { Header } from "@/components/layout/header";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { Search } from "@/components/search";
@@ -259,31 +260,26 @@ function MaintenancePage() {
       </Header>
       <Main>
         <div className="space-y-6 max-w-3xl">
-          {/* Page header */}
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight">
-                Maintenance Mode
-              </h1>
-              <p className="text-muted-foreground text-sm mt-1">
-                Toggle maintenance mode per service. Changes take effect
-                immediately — no deploy required.
-              </p>
-            </div>
-            <div className="flex items-center gap-2">
-              {activeServiceCount > 0 && (
-                <Badge variant="destructive">
-                  {activeServiceCount} service
-                  {activeServiceCount !== 1 ? "s" : ""} down
-                </Badge>
-              )}
-              {isGlobalOn && (
-                <Badge variant="destructive" className="animate-pulse">
-                  App offline
-                </Badge>
-              )}
-            </div>
-          </div>
+          <PageHeader
+            title="Maintenance Mode"
+            description="Toggle maintenance mode per service. Changes take effect immediately — no deploy required."
+            icon={Wrench}
+            actions={
+              <div className="flex items-center gap-2">
+                {activeServiceCount > 0 && (
+                  <Badge variant="destructive">
+                    {activeServiceCount} service
+                    {activeServiceCount !== 1 ? "s" : ""} down
+                  </Badge>
+                )}
+                {isGlobalOn && (
+                  <Badge variant="destructive" className="animate-pulse">
+                    App offline
+                  </Badge>
+                )}
+              </div>
+            }
+          />
 
           {/* Global kill switch */}
           <Card className={`shadow-sm ${isGlobalOn ? "border-destructive" : ""}`}>
