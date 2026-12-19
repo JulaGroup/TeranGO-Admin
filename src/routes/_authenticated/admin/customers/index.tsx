@@ -52,6 +52,7 @@ import {
 import { cn } from "@/lib/utils";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { ThemeSwitch } from "@/components/theme-switch";
 
@@ -168,19 +169,17 @@ function CustomersPage() {
 
       <Main>
     <div className="container mx-auto max-w-7xl space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Customers</h1>
-          <p className="text-muted-foreground text-sm mt-1">
-            {isLoading
-              ? "Loading your customer base…"
-              : `${(pagination?.total ?? 0).toLocaleString()} customer${
-                  pagination?.total === 1 ? "" : "s"
-                } on record`}
-          </p>
-        </div>
-        <div className="flex gap-2">
+      <PageHeader
+        title="Customers"
+        description={
+          isLoading
+            ? "Loading your customer base…"
+            : `${(pagination?.total ?? 0).toLocaleString()} customer${
+                pagination?.total === 1 ? "" : "s"
+              } on record`
+        }
+        icon={Users}
+        actions={
           <Button
             onClick={() => refetch()}
             variant="outline"
@@ -193,8 +192,8 @@ function CustomersPage() {
             />
             Refresh
           </Button>
-        </div>
-      </div>
+        }
+      />
 
       {/* Stats */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
