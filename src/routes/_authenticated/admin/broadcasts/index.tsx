@@ -56,6 +56,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
 import { TopNav } from "@/components/layout/top-nav";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { ThemeSwitch } from "@/components/theme-switch";
@@ -356,21 +357,17 @@ function BroadcastsPage() {
 
       <Main>
         <div className="space-y-6">
-          {/* Page Header */}
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight">
-                Broadcast Notifications
-              </h1>
-              <p className="text-muted-foreground text-sm mt-1">
-                Send marketing campaigns and announcements to your users
-              </p>
-            </div>
-            <Button onClick={() => setCreateOpen(true)}>
-              <Plus className="mr-2 h-4 w-4" />
-              New Broadcast
-            </Button>
-          </div>
+          <PageHeader
+            title="Broadcast Notifications"
+            description="Send marketing campaigns and announcements to your users"
+            icon={Megaphone}
+            actions={
+              <Button onClick={() => setCreateOpen(true)}>
+                <Plus className="mr-2 h-4 w-4" />
+                New Broadcast
+              </Button>
+            }
+          />
 
           {/* Analytics Cards */}
           <div className="grid gap-4 md:grid-cols-4">

@@ -17,6 +17,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ConfigDrawer } from "@/components/config-drawer";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
 import { TopNav } from "@/components/layout/top-nav";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { Search as SearchInput } from "@/components/search";
@@ -48,19 +49,17 @@ function ReportsPage() {
 
       <Main>
         <div className="space-y-6">
-          {/* Header */}
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight">Reports</h1>
-              <p className="text-muted-foreground text-sm mt-1">
-                Generate and download comprehensive business reports
-              </p>
-            </div>
-            <Badge variant="secondary" className="gap-1">
-              <Clock className="h-3 w-3" />
-              Coming Soon
-            </Badge>
-          </div>
+          <PageHeader
+            title="Reports"
+            description="Generate and download comprehensive business reports"
+            icon={FileText}
+            actions={
+              <Badge variant="secondary" className="gap-1">
+                <Clock className="h-3 w-3" />
+                Coming Soon
+              </Badge>
+            }
+          />
 
           {/* Report Types Grid */}
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
