@@ -52,10 +52,18 @@ api.interceptors.response.use(
       return Promise.reject(new Error("Session expired. Please login again."));
     }
 
-    // Handle forbidden errors
+    // Handle forbidden errors — surface the server's specific reason when it
+    // sends one (e.g. the admin portal refusing a non-staff phone number).
     if (error.response.status === 403) {
+      const data = error.response.data as
+        | { details?: string; error?: string }
+        | undefined;
       return Promise.reject(
-        new Error("You do not have permission to perform this action."),
+        new Error(
+          data?.details ||
+            data?.error ||
+            "You do not have permission to perform this action.",
+        ),
       );
     }
 

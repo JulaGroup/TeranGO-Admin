@@ -32,7 +32,9 @@ export function SignIn() {
     try {
       const fullPhone = `+220${phone}`
 
-      await api.post('/auth/send-otp', {
+      // Admin portal endpoint: the server refuses to send an OTP to a number
+      // that isn't an ADMIN or VENDOR, so non-staff can't reach the OTP step.
+      await api.post('/auth/admin/send-otp', {
         phone: fullPhone,
       })
 
