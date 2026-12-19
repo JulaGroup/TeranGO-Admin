@@ -212,11 +212,14 @@ function DriversPage() {
   const createMutation = useMutation({
     mutationFn: (data: any) => adminApi.createDriver(data),
     onSuccess: (response: any) => {
-      const defaultPwd = response?.data?.data?.defaultPassword;
+      const data = response?.data?.data;
+      const defaultPwd = data?.defaultPassword;
       toast.success(
-        defaultPwd
-          ? `Driver created! Default password: ${defaultPwd}`
-          : "Driver created successfully",
+        data?.promoted
+          ? "Existing user promoted to driver — they keep their current login."
+          : defaultPwd
+            ? `Driver created! Default password: ${defaultPwd}`
+            : "Driver created successfully",
         { duration: 8000 },
       );
       queryClient.invalidateQueries({ queryKey: ["drivers"] });
