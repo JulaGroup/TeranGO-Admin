@@ -65,6 +65,7 @@ import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
+import { StatTile } from "@/components/stat-tile";
 import { PageHeader } from "@/components/page-header";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { ThemeSwitch } from "@/components/theme-switch";
@@ -239,68 +240,35 @@ function PaymentsPage() {
       />
 
       {/* Stat Cards */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card className="border-l-4 border-l-primary shadow-sm">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Net Volume
-            </CardTitle>
-            <Banknote className="h-4 w-4 text-primary" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              D {stats.netVolume.toLocaleString()}
-            </div>
-            <p className="text-xs text-muted-foreground mt-1">
-              Money in minus refunds
-            </p>
-          </CardContent>
-        </Card>
-        <Card className="border-l-4 border-l-rose-500 shadow-sm">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Refunded
-            </CardTitle>
-            <Undo2 className="h-4 w-4 text-rose-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-rose-600">
-              D {stats.refundedVolume.toLocaleString()}
-            </div>
-            <p className="text-xs text-muted-foreground mt-1">
-              {stats.refunded.toLocaleString()} refund
-              {stats.refunded === 1 ? "" : "s"}
-            </p>
-          </CardContent>
-        </Card>
-        <Card className="border-l-4 border-l-emerald-500 shadow-sm">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Succeeded
-            </CardTitle>
-            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              {stats.succeeded.toLocaleString()}
-            </div>
-            <p className="text-xs text-muted-foreground mt-1">Successful payments</p>
-          </CardContent>
-        </Card>
-        <Card className="border-l-4 border-l-orange-500 shadow-sm">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Failed
-            </CardTitle>
-            <XCircle className="h-4 w-4 text-orange-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              {stats.failed.toLocaleString()}
-            </div>
-            <p className="text-xs text-muted-foreground mt-1">Failed transactions</p>
-          </CardContent>
-        </Card>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <StatTile
+          label="Net Volume"
+          value={`D ${stats.netVolume.toLocaleString()}`}
+          hint="Money in minus refunds"
+          icon={Banknote}
+          accent="primary"
+        />
+        <StatTile
+          label="Refunded"
+          value={`D ${stats.refundedVolume.toLocaleString()}`}
+          hint={`${stats.refunded.toLocaleString()} refund${stats.refunded === 1 ? "" : "s"}`}
+          icon={Undo2}
+          accent="red"
+        />
+        <StatTile
+          label="Succeeded"
+          value={stats.succeeded.toLocaleString()}
+          hint="Successful payments"
+          icon={CheckCircle2}
+          accent="emerald"
+        />
+        <StatTile
+          label="Failed"
+          value={stats.failed.toLocaleString()}
+          hint="Failed transactions"
+          icon={XCircle}
+          accent="orange"
+        />
       </div>
 
       {/* Filters + View Toggle */}

@@ -199,11 +199,13 @@ export function OTPVerify() {
 
       <Card className='relative w-full max-w-md border-orange-100/80 shadow-xl shadow-orange-500/5'>
         <CardHeader className='space-y-4 text-center'>
-          <img
-            src='/images/terango-logo.png'
-            alt='TeranGO'
-            className='mx-auto h-11 w-auto'
-          />
+          <div className='mx-auto flex w-fit items-center justify-center rounded-2xl bg-white px-6 py-3 shadow-sm ring-1 ring-black/5'>
+            <img
+              src='/images/terango-logo.png'
+              alt='TeranGO'
+              className='h-9 w-auto'
+            />
+          </div>
           <div className='space-y-1'>
             <CardTitle className='text-xl font-semibold tracking-tight'>
               Verify your number

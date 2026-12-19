@@ -196,7 +196,7 @@ function CustomersPage() {
       />
 
       {/* Stats */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         <StatCard
           title="Total Customers"
           value={(pagination?.total ?? 0).toLocaleString()}
@@ -416,23 +416,25 @@ const StatCard = ({
 }) => {
   const styles = STAT_ACCENT[accent];
   return (
-    <Card className={cn("border-l-4 shadow-sm", styles.border)}>
-      <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-sm font-medium text-muted-foreground">
+    <Card className="gap-0 p-3 shadow-sm sm:p-4">
+      <div className="flex items-center justify-between gap-2">
+        <p className="truncate text-xs font-medium text-muted-foreground">
           {title}
-        </CardTitle>
-        <Icon className={cn("h-4 w-4", styles.icon)} />
-      </CardHeader>
-      <CardContent>
-        {loading ? (
-          <div className="bg-muted h-7 w-16 animate-pulse rounded" />
-        ) : (
-          <div className="text-2xl font-bold">{value}</div>
-        )}
-        {sublabel && (
-          <p className="text-xs text-muted-foreground mt-1">{sublabel}</p>
-        )}
-      </CardContent>
+        </p>
+        <Icon className={cn("h-4 w-4 shrink-0", styles.icon)} />
+      </div>
+      {loading ? (
+        <div className="bg-muted mt-1.5 h-6 w-16 animate-pulse rounded" />
+      ) : (
+        <div className="mt-1.5 text-xl font-bold tracking-tight sm:text-2xl">
+          {value}
+        </div>
+      )}
+      {sublabel && (
+        <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
+          {sublabel}
+        </p>
+      )}
     </Card>
   );
 };

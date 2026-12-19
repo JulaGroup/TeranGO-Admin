@@ -30,6 +30,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { ConfirmDialog } from "@/components/confirm-dialog";
+import { StatTile } from "@/components/stat-tile";
 import {
   Table,
   TableBody,
@@ -1179,111 +1180,42 @@ const ExpressDeliveryManagement: React.FC = () => {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-5">
-        <Card className="border-l-4 border-l-primary shadow-sm">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Total Express
-            </CardTitle>
-            <Zap className="h-4 w-4 text-primary" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold tabular-nums">
-              {metricsLoading ? (
-                <Skeleton className="h-7 w-14" />
-              ) : (
-                stats.total.toLocaleString()
-              )}
-            </div>
-            <p className="text-xs text-muted-foreground mt-1">All time</p>
-          </CardContent>
-        </Card>
-
-        <Card className="border-l-4 border-l-amber-500 shadow-sm">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Pending
-            </CardTitle>
-            <Clock className="h-4 w-4 text-amber-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold tabular-nums">
-              {metricsLoading ? (
-                <Skeleton className="h-7 w-14" />
-              ) : (
-                stats.pending.toLocaleString()
-              )}
-            </div>
-            <p className="text-xs text-muted-foreground mt-1">
-              Awaiting a driver
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card className="border-l-4 border-l-blue-500 shadow-sm">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              In Progress
-            </CardTitle>
-            <Package className="h-4 w-4 text-blue-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold tabular-nums">
-              {metricsLoading ? (
-                <Skeleton className="h-7 w-14" />
-              ) : (
-                stats.active.toLocaleString()
-              )}
-            </div>
-            <p className="text-xs text-muted-foreground mt-1">
-              Assigned or on the road
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card className="border-l-4 border-l-emerald-500 shadow-sm">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Delivered
-            </CardTitle>
-            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold tabular-nums">
-              {metricsLoading ? (
-                <Skeleton className="h-7 w-14" />
-              ) : (
-                stats.delivered.toLocaleString()
-              )}
-            </div>
-            <p className="text-xs text-muted-foreground mt-1">
-              {stats.cancelled > 0
-                ? `${stats.cancelled.toLocaleString()} cancelled`
-                : "Completed"}
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card className="border-l-4 border-l-orange-500 shadow-sm">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Revenue Today
-            </CardTitle>
-            <TrendingUp className="h-4 w-4 text-orange-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold tabular-nums">
-              {metricsLoading ? (
-                <Skeleton className="h-7 w-20" />
-              ) : (
-                formatCurrency(stats.revenueToday)
-              )}
-            </div>
-            <p className="text-xs text-muted-foreground mt-1">
-              {stats.todayCount} today, paid only
-            </p>
-          </CardContent>
-        </Card>
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+        <StatTile
+          label="Total Express"
+          value={metricsLoading ? <Skeleton className="h-6 w-14" /> : stats.total.toLocaleString()}
+          hint="All time"
+          icon={Zap}
+          accent="primary"
+        />
+        <StatTile
+          label="Pending"
+          value={metricsLoading ? <Skeleton className="h-6 w-14" /> : stats.pending.toLocaleString()}
+          hint="Awaiting a driver"
+          icon={Clock}
+          accent="amber"
+        />
+        <StatTile
+          label="In Progress"
+          value={metricsLoading ? <Skeleton className="h-6 w-14" /> : stats.active.toLocaleString()}
+          hint="Assigned or on the road"
+          icon={Package}
+          accent="blue"
+        />
+        <StatTile
+          label="Delivered"
+          value={metricsLoading ? <Skeleton className="h-6 w-14" /> : stats.delivered.toLocaleString()}
+          hint={stats.cancelled > 0 ? `${stats.cancelled.toLocaleString()} cancelled` : "Completed"}
+          icon={CheckCircle2}
+          accent="emerald"
+        />
+        <StatTile
+          label="Revenue Today"
+          value={metricsLoading ? <Skeleton className="h-6 w-20" /> : formatCurrency(stats.revenueToday)}
+          hint={`${stats.todayCount} today, paid only`}
+          icon={TrendingUp}
+          accent="orange"
+        />
       </div>
 
       {/* Deliveries table with integrated filters */}

@@ -40,6 +40,7 @@ import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
 import { PageHeader } from "@/components/page-header";
 import { ConfirmDialog } from "@/components/confirm-dialog";
+import { StatTile } from "@/components/stat-tile";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { ThemeSwitch } from "@/components/theme-switch";
 
@@ -173,62 +174,62 @@ function getAllowedTransitions(
 const ADMIN_STATUS_CONFIG = {
   PENDING: {
     label: "Pending",
-    color: "text-orange-700",
-    bg: "bg-orange-50 border-orange-200",
+    color: "text-orange-700 dark:text-orange-300",
+    bg: "bg-orange-500/10 border-orange-500/20",
     icon: <Clock className="w-3 h-3" />,
   },
   ACCEPTED: {
     label: "Accepted",
-    color: "text-blue-700",
-    bg: "bg-blue-50 border-blue-200",
+    color: "text-blue-700 dark:text-blue-300",
+    bg: "bg-blue-500/10 border-blue-500/20",
     icon: <CheckCircle className="w-3 h-3" />,
   },
   PROCESSING: {
     label: "Processing",
-    color: "text-purple-700",
-    bg: "bg-purple-50 border-purple-200",
+    color: "text-purple-700 dark:text-purple-300",
+    bg: "bg-purple-500/10 border-purple-500/20",
     icon: <Package className="w-3 h-3" />,
   },
   PREPARING: {
     label: "Preparing",
-    color: "text-yellow-700",
-    bg: "bg-yellow-50 border-yellow-200",
+    color: "text-yellow-700 dark:text-yellow-300",
+    bg: "bg-yellow-500/10 border-yellow-500/20",
     icon: <ChefHat className="w-3 h-3" />,
   },
   READY: {
     label: "Ready",
-    color: "text-green-700",
-    bg: "bg-green-50 border-green-200",
+    color: "text-green-700 dark:text-green-300",
+    bg: "bg-green-500/10 border-green-500/20",
     icon: <ShoppingBag className="w-3 h-3" />,
   },
   DISPATCHED: {
     label: "Dispatched",
-    color: "text-indigo-700",
-    bg: "bg-indigo-50 border-indigo-200",
+    color: "text-indigo-700 dark:text-indigo-300",
+    bg: "bg-indigo-500/10 border-indigo-500/20",
     icon: <Truck className="w-3 h-3" />,
   },
   DELIVERED: {
     label: "Delivered",
-    color: "text-gray-700",
-    bg: "bg-gray-50 border-gray-200",
+    color: "text-foreground",
+    bg: "bg-muted border-border",
     icon: <CheckCircle className="w-3 h-3" />,
   },
   CANCELLED: {
     label: "Cancelled",
-    color: "text-red-700",
-    bg: "bg-red-50 border-red-200",
+    color: "text-red-700 dark:text-red-300",
+    bg: "bg-red-500/10 border-red-500/20",
     icon: <XCircle className="w-3 h-3" />,
   },
   CONFIRMED: {
     label: "Confirmed",
-    color: "text-blue-700",
-    bg: "bg-blue-50 border-blue-200",
+    color: "text-blue-700 dark:text-blue-300",
+    bg: "bg-blue-500/10 border-blue-500/20",
     icon: <CheckCircle className="w-3 h-3" />,
   },
   IN_TRANSIT: {
     label: "In Transit",
-    color: "text-indigo-700",
-    bg: "bg-indigo-50 border-indigo-200",
+    color: "text-indigo-700 dark:text-indigo-300",
+    bg: "bg-indigo-500/10 border-indigo-500/20",
     icon: <Truck className="w-3 h-3" />,
   },
 };
@@ -737,68 +738,13 @@ function OrdersPage() {
         }
       />
 
-      {/* Stats Cards */}
-      <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-5">
-        <Card className="border-l-4 border-l-primary shadow-sm">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Total Orders
-            </CardTitle>
-            <ShoppingCart className="h-4 w-4 text-primary" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.total}</div>
-            <p className="text-xs text-muted-foreground mt-1">All time</p>
-          </CardContent>
-        </Card>
-        <Card className="border-l-4 border-l-amber-500 shadow-sm">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Pending
-            </CardTitle>
-            <Clock className="h-4 w-4 text-amber-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.pending}</div>
-            <p className="text-xs text-muted-foreground mt-1">Awaiting action</p>
-          </CardContent>
-        </Card>
-        <Card className="border-l-4 border-l-blue-500 shadow-sm">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Preparing
-            </CardTitle>
-            <ChefHat className="h-4 w-4 text-blue-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.preparing}</div>
-            <p className="text-xs text-muted-foreground mt-1">In progress</p>
-          </CardContent>
-        </Card>
-        <Card className="border-l-4 border-l-orange-500 shadow-sm">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Ready
-            </CardTitle>
-            <ShoppingBag className="h-4 w-4 text-orange-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.ready}</div>
-            <p className="text-xs text-muted-foreground mt-1">For pickup/dispatch</p>
-          </CardContent>
-        </Card>
-        <Card className="border-l-4 border-l-emerald-500 shadow-sm">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Delivered
-            </CardTitle>
-            <CheckCircle className="h-4 w-4 text-emerald-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.delivered}</div>
-            <p className="text-xs text-muted-foreground mt-1">Completed</p>
-          </CardContent>
-        </Card>
+      {/* Stats */}
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+        <StatTile label="Total Orders" value={stats.total} hint="All time" icon={ShoppingCart} accent="primary" />
+        <StatTile label="Pending" value={stats.pending} hint="Awaiting action" icon={Clock} accent="amber" />
+        <StatTile label="Preparing" value={stats.preparing} hint="In progress" icon={ChefHat} accent="blue" />
+        <StatTile label="Ready" value={stats.ready} hint="For pickup/dispatch" icon={ShoppingBag} accent="orange" />
+        <StatTile label="Delivered" value={stats.delivered} hint="Completed" icon={CheckCircle} accent="emerald" />
       </div>
 
       {/* Orders Table with integrated filters */}
@@ -1094,28 +1040,33 @@ function OrdersPage() {
       <Dialog open={isDetailsOpen} onOpenChange={setIsDetailsOpen}>
         <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader className="border-b pb-4">
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div className="space-y-1">
                 <DialogTitle className="text-xl flex items-center gap-2">
-                  Order Details
+                  Order #
+                  {(selectedOrder?.id || selectedOrder?._id || "")
+                    .slice(-6)
+                    .toUpperCase()}
                   {selectedOrder?.isGiftOrder && (
                     <Gift className="h-4 w-4 text-pink-500" />
                   )}
                 </DialogTitle>
-                <DialogDescription className="font-mono text-xs text-muted-foreground">
-                  Full ID: {selectedOrder?.id || selectedOrder?._id}
+                <DialogDescription className="text-xs text-muted-foreground">
+                  Placed {selectedOrder?.createdAt
+                    ? new Date(selectedOrder.createdAt).toLocaleString()
+                    : "—"}
                 </DialogDescription>
               </div>
-              <div className="flex items-center gap-2 pt-1 shrink-0">
+              <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
                 {getStatusBadge(selectedOrder?.status || "")}
                 <Badge
                   variant="outline"
                   className={`text-xs ${
                     selectedOrder?.paymentStatus === "PAID"
-                      ? "border-emerald-300 bg-emerald-50 text-emerald-700"
+                      ? "border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-400"
                       : selectedOrder?.paymentStatus === "REFUNDED"
-                        ? "border-slate-300 bg-slate-50 text-slate-700"
-                        : "border-amber-300 bg-amber-50 text-amber-700"
+                        ? "border-slate-300 bg-slate-50 text-slate-700 dark:border-slate-500/30 dark:bg-slate-500/10 dark:text-slate-300"
+                        : "border-amber-300 bg-amber-50 text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-400"
                   }`}
                 >
                   {selectedOrder?.paymentStatus === "PAID" ? (
@@ -1588,10 +1539,10 @@ function OrdersPage() {
                     variant="outline"
                     className={`text-xs ${
                       selectedOrder.paymentStatus === "PAID"
-                        ? "border-emerald-300 bg-emerald-50 text-emerald-700"
+                        ? "border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-400"
                         : selectedOrder.paymentStatus === "REFUNDED"
-                          ? "border-slate-300 bg-slate-50 text-slate-700"
-                          : "border-amber-300 bg-amber-50 text-amber-700"
+                          ? "border-slate-300 bg-slate-50 text-slate-700 dark:border-slate-500/30 dark:bg-slate-500/10 dark:text-slate-300"
+                          : "border-amber-300 bg-amber-50 text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-400"
                     }`}
                   >
                     {selectedOrder.paymentStatus === "PAID" ? (
@@ -1609,7 +1560,7 @@ function OrdersPage() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="w-full mt-2 border-emerald-300 text-emerald-700 hover:bg-emerald-50"
+                        className="w-full mt-2 border-emerald-300 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-500/30 dark:text-emerald-400 dark:hover:bg-emerald-500/10"
                         onClick={() => setIsMarkPaidOpen(true)}
                       >
                         <Check className="h-3.5 w-3.5 mr-1" />
@@ -1791,7 +1742,7 @@ function OrdersPage() {
                             disabled={updateStatusMutation.isPending}
                             className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold border transition-all disabled:opacity-50 ${
                               isCancel
-                                ? "border-red-200 bg-red-50 text-red-600 hover:bg-red-100"
+                                ? "border-red-200 bg-red-50 text-red-600 hover:bg-red-100 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/20"
                                 : "border-blue-300 bg-blue-500 text-white hover:bg-blue-600 shadow-sm"
                             }`}
                           >
@@ -1831,14 +1782,14 @@ function OrdersPage() {
                   );
                 if (!canOverride) return null;
                 return (
-                  <div className="rounded-xl border border-amber-200 bg-amber-50 overflow-hidden mt-3">
-                    <div className="px-4 py-2.5 border-b border-amber-200">
-                      <p className="text-xs font-semibold text-amber-800 uppercase tracking-wide">
+                  <div className="rounded-xl border border-amber-200 bg-amber-50 overflow-hidden mt-3 dark:border-amber-500/30 dark:bg-amber-500/10">
+                    <div className="px-4 py-2.5 border-b border-amber-200 dark:border-amber-500/30">
+                      <p className="text-xs font-semibold text-amber-800 uppercase tracking-wide dark:text-amber-300">
                         Manual Override
                       </p>
                     </div>
                     <div className="px-4 py-3">
-                      <p className="text-xs text-amber-800 mb-2">
+                      <p className="text-xs text-amber-800 mb-2 dark:text-amber-300">
                         Confirmed the customer received their order some other
                         way (phone call, driver report, etc)? Mark it
                         delivered directly — this notifies both the customer

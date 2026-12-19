@@ -155,6 +155,38 @@ function DriversPage() {
 
   const drivers = Array.isArray(driversData) ? driversData : [];
 
+  // Separate unfiltered fetch so the status tabs can show accurate counts
+  // regardless of which status is currently selected.
+  const { data: allDriversData = [] } = useQuery({
+    queryKey: ["drivers", "status-counts", typeFilter],
+    queryFn: async () => {
+      const response = await adminApi.getDrivers({
+        driverType: typeFilter === "all" ? undefined : typeFilter,
+      });
+      const list = Array.isArray(response?.data)
+        ? response.data
+        : response?.data?.data || response?.data?.drivers || [];
+      return list;
+    },
+  });
+
+  const statusCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: allDriversData.length };
+    for (const d of allDriversData) {
+      const s = (d.status || d.approvalStatus || "approved").toLowerCase();
+      counts[s] = (counts[s] || 0) + 1;
+    }
+    return counts;
+  }, [allDriversData]);
+
+  const STATUS_TABS = [
+    { value: "all", label: "All" },
+    { value: "approved", label: "Active" },
+    { value: "pending", label: "Pending" },
+    { value: "suspended", label: "Suspended" },
+    { value: "rejected", label: "Rejected" },
+  ];
+
   // Local (client-side) filtering as an extra safety net in case backend filtering is inactive
   const filteredDrivers = useMemo(() => {
     return drivers.filter((driver) => {
@@ -612,6 +644,39 @@ function DriversPage() {
                   </CardDescription>
                 </div>
               </div>
+              {/* Status filter tabs — prominent and discoverable */}
+              <div className="-mx-6 mb-3 flex flex-wrap items-center gap-1 border-b px-6">
+                {STATUS_TABS.map((tab) => {
+                  const active = statusFilter === tab.value;
+                  const count = statusCounts[tab.value] ?? 0;
+                  return (
+                    <button
+                      key={tab.value}
+                      type="button"
+                      onClick={() => setStatusFilter(tab.value)}
+                      className={`relative flex items-center gap-1.5 px-3 py-2 text-sm font-medium transition-colors ${
+                        active
+                          ? "text-primary"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {tab.label}
+                      <span
+                        className={`rounded-full px-1.5 py-0.5 text-xs font-semibold ${
+                          active
+                            ? "bg-primary/10 text-primary"
+                            : "bg-muted text-muted-foreground"
+                        }`}
+                      >
+                        {count}
+                      </span>
+                      {active && (
+                        <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-primary" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
               <div className="flex flex-wrap items-center gap-3">
                 <div className="relative flex-1 min-w-[200px]">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
@@ -622,18 +687,6 @@ function DriversPage() {
                     className="pl-9 h-9"
                   />
                 </div>
-                <Select value={statusFilter} onValueChange={setStatusFilter}>
-                  <SelectTrigger className="w-[160px] h-9">
-                    <SelectValue placeholder="Filter by status" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Statuses</SelectItem>
-                    <SelectItem value="approved">Approved</SelectItem>
-                    <SelectItem value="pending">Pending</SelectItem>
-                    <SelectItem value="rejected">Rejected</SelectItem>
-                    <SelectItem value="suspended">Suspended</SelectItem>
-                  </SelectContent>
-                </Select>
                 <Select value={typeFilter} onValueChange={setTypeFilter}>
                   <SelectTrigger className="w-[160px] h-9">
                     <SelectValue placeholder="Filter by type" />

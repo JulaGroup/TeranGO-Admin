@@ -61,28 +61,28 @@ function StatCard({
   warn?: boolean;
 }) {
   return (
-    <Card className={cn("border-l-4 shadow-sm", accent)}>
-      <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-sm font-medium text-muted-foreground">
+    <Card className="gap-0 p-3 shadow-sm sm:p-4">
+      <div className="flex items-center justify-between gap-2">
+        <p className="truncate text-xs font-medium text-muted-foreground">
           {title}
-        </CardTitle>
-        <Icon className="h-4 w-4 text-muted-foreground" />
-      </CardHeader>
-      <CardContent>
-        {loading ? (
-          <Skeleton className="h-8 w-16" />
-        ) : (
-          <div className="text-2xl font-bold">{value}</div>
-        )}
-        <p
-          className={cn(
-            "mt-1 text-xs",
-            warn ? "font-medium text-destructive" : "text-muted-foreground",
-          )}
-        >
-          {description}
         </p>
-      </CardContent>
+        <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />
+      </div>
+      {loading ? (
+        <Skeleton className="mt-1.5 h-6 w-16" />
+      ) : (
+        <div className="mt-1.5 text-xl font-bold tracking-tight sm:text-2xl">
+          {value}
+        </div>
+      )}
+      <p
+        className={cn(
+          "mt-0.5 text-[11px] leading-tight",
+          warn ? "font-medium text-destructive" : "text-muted-foreground",
+        )}
+      >
+        {description}
+      </p>
     </Card>
   );
 }
@@ -95,7 +95,7 @@ export function VendorsStats({
   isLoading: boolean;
 }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       <StatCard
         title="Total Vendors"
         value={stats.total}
