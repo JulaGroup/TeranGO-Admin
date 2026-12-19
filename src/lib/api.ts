@@ -68,6 +68,25 @@ api.interceptors.response.use(
   },
 );
 
+/**
+ * Extract the clearest human-readable message from a failed API call.
+ * The backend returns errors as { error, details } (sometimes { message }),
+ * so prefer `details` (most specific), then `error`, then `message`, then the
+ * thrown Error's message, and finally the caller's fallback. Use this in every
+ * mutation's onError so real reasons ("Phone number already exists…") surface
+ * in a toast instead of a generic failure.
+ */
+export const getApiErrorMessage = (error: any, fallback = "Something went wrong"): string => {
+  const data = error?.response?.data;
+  return (
+    data?.details ||
+    data?.error ||
+    data?.message ||
+    (typeof error?.message === "string" ? error.message : "") ||
+    fallback
+  );
+};
+
 // Helper function to get auth header
 export const getAuthHeader = () => {
   const token = localStorage.getItem("auth_token");

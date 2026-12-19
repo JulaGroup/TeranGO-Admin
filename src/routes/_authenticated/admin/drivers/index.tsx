@@ -22,11 +22,12 @@ import {
   DollarSign,
   Clock,
   Ban,
+  Trash2,
   CheckCircle2,
   Truck,
 } from "lucide-react";
 import { toast } from "sonner";
-import { adminApi } from "@/lib/api";
+import { adminApi, getApiErrorMessage } from "@/lib/api";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -109,6 +110,7 @@ function DriversPage() {
   } | null>(null);
   // Reset-password dialog target (replaces the old window.prompt)
   const [resetTarget, setResetTarget] = useState<Driver | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<Driver | null>(null);
   const [resetPwd, setResetPwd] = useState("");
   const [createForm, setCreateForm] = useState({
     name: "",
@@ -233,7 +235,7 @@ function DriversPage() {
       });
     },
     onError: (error: any) => {
-      toast.error(error.response?.data?.error || "Failed to create driver");
+      toast.error(getApiErrorMessage(error, "Failed to create driver"));
     },
   });
 
@@ -245,7 +247,7 @@ function DriversPage() {
       queryClient.invalidateQueries({ queryKey: ["drivers"] });
     },
     onError: (error: any) => {
-      toast.error(error.response?.data?.message || "Failed to approve driver");
+      toast.error(getApiErrorMessage(error, "Failed to approve driver"));
     },
   });
 
@@ -257,7 +259,7 @@ function DriversPage() {
       queryClient.invalidateQueries({ queryKey: ["drivers"] });
     },
     onError: (error: any) => {
-      toast.error(error.response?.data?.message || "Failed to reject driver");
+      toast.error(getApiErrorMessage(error, "Failed to reject driver"));
     },
   });
 
@@ -272,7 +274,7 @@ function DriversPage() {
       setEditingDriver(null);
     },
     onError: (error: any) => {
-      toast.error(error.response?.data?.message || "Failed to update driver");
+      toast.error(getApiErrorMessage(error, "Failed to update driver"));
     },
   });
 
@@ -296,9 +298,7 @@ function DriversPage() {
       setResetPwd("");
     },
     onError: (error: any) => {
-      toast.error(
-        error?.response?.data?.error || "Failed to reset driver password",
-      );
+      toast.error(getApiErrorMessage(error, "Failed to reset driver password"));
     },
   });
 
@@ -316,9 +316,20 @@ function DriversPage() {
       setStatusTarget(null);
     },
     onError: (error: any) => {
-      toast.error(
-        error.response?.data?.message || "Failed to update driver status",
-      );
+      toast.error(getApiErrorMessage(error, "Failed to update driver status"));
+    },
+  });
+
+  // Permanently delete a driver
+  const deleteMutation = useMutation({
+    mutationFn: (driverId: string) => adminApi.deleteDriver(driverId),
+    onSuccess: () => {
+      toast.success("Driver deleted");
+      queryClient.invalidateQueries({ queryKey: ["drivers"] });
+      setDeleteTarget(null);
+    },
+    onError: (error: any) => {
+      toast.error(getApiErrorMessage(error, "Failed to delete driver"));
     },
   });
 
@@ -872,6 +883,14 @@ function DriversPage() {
                                     </DropdownMenuItem>
                                   </>
                                 )}
+                                <DropdownMenuSeparator />
+                                <DropdownMenuItem
+                                  className="text-destructive focus:text-destructive"
+                                  onClick={() => setDeleteTarget(driver)}
+                                >
+                                  <Trash2 className="mr-2 h-4 w-4" />
+                                  Delete Driver
+                                </DropdownMenuItem>
                               </DropdownMenuContent>
                             </DropdownMenu>
                           </TableCell>
@@ -1695,6 +1714,35 @@ function DriversPage() {
               </div>
             </DialogContent>
           </Dialog>
+
+          {/* Delete driver */}
+          <ConfirmDialog
+            open={!!deleteTarget}
+            onOpenChange={(open) => {
+              if (!open) setDeleteTarget(null);
+            }}
+            title="Delete this driver?"
+            desc={
+              <>
+                <span className="font-medium text-foreground">
+                  {deleteTarget?.name ||
+                    deleteTarget?.user?.fullName ||
+                    "This driver"}
+                </span>{" "}
+                will be permanently removed. This cannot be undone. If they are
+                also a customer, consider suspending instead.
+              </>
+            }
+            destructive
+            confirmText="Delete driver"
+            isLoading={deleteMutation.isPending}
+            handleConfirm={() => {
+              if (!deleteTarget) return;
+              const driverId = (deleteTarget.id ||
+                (deleteTarget as any)._id) as string;
+              deleteMutation.mutate(driverId);
+            }}
+          />
 
           {/* Suspend / Reactivate confirm */}
           <ConfirmDialog

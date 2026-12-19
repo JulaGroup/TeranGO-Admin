@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { Loader2, Phone } from 'lucide-react'
+import { Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
-import { api } from '@/lib/api'
+import { api, getApiErrorMessage } from '@/lib/api'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -54,7 +54,7 @@ export function SignIn() {
         )
       } else {
         toast.error(
-          err.response?.data?.message || 'Failed to send OTP. Please try again.'
+          getApiErrorMessage(error, 'Failed to send OTP. Please try again.')
         )
       }
     } finally {
@@ -63,18 +63,26 @@ export function SignIn() {
   }
 
   return (
-    <div className='flex min-h-screen items-center justify-center bg-gradient-to-br from-orange-50 via-white to-orange-50 p-4'>
-      <Card className='w-full max-w-md'>
-        <CardHeader className='space-y-1 text-center'>
-          <div className='mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-red-500'>
-            <Phone className='h-10 w-10 text-white' />
+    <div className='relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-orange-50 via-white to-orange-100/60 p-4'>
+      {/* subtle brand glow */}
+      <div className='pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-orange-500/10 blur-3xl' />
+      <div className='pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-orange-500/10 blur-3xl' />
+
+      <Card className='relative w-full max-w-md border-orange-100/80 shadow-xl shadow-orange-500/5'>
+        <CardHeader className='space-y-4 text-center'>
+          <img
+            src='/images/terango-logo.png'
+            alt='TeranGO'
+            className='mx-auto h-11 w-auto'
+          />
+          <div className='space-y-1'>
+            <CardTitle className='text-xl font-semibold tracking-tight'>
+              Admin Portal
+            </CardTitle>
+            <CardDescription className='text-base'>
+              Enter your phone number to receive a verification code
+            </CardDescription>
           </div>
-          <CardTitle className='text-3xl font-bold tracking-tight'>
-            TeranGO Admin
-          </CardTitle>
-          <CardDescription className='text-base'>
-            Enter your phone number to receive an OTP
-          </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSendOTP} className='space-y-4'>

@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { Loader2, ShieldCheck, ArrowLeft } from 'lucide-react'
+import { Loader2, ArrowLeft } from 'lucide-react'
 import { toast } from 'sonner'
 import { api } from '@/lib/api'
 import { fetchVendorProfile } from '@/lib/vendor'
@@ -192,18 +192,26 @@ export function OTPVerify() {
   }
 
   return (
-    <div className='flex min-h-screen items-center justify-center bg-linear-to-br from-orange-50 via-white to-orange-50 p-4'>
-      <Card className='w-full max-w-md'>
-        <CardHeader className='space-y-1 text-center'>
-          <div className='mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-linear-to-br from-orange-500 to-red-500'>
-            <ShieldCheck className='h-10 w-10 text-white' />
+    <div className='relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-orange-50 via-white to-orange-100/60 p-4'>
+      {/* subtle brand glow */}
+      <div className='pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-orange-500/10 blur-3xl' />
+      <div className='pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-orange-500/10 blur-3xl' />
+
+      <Card className='relative w-full max-w-md border-orange-100/80 shadow-xl shadow-orange-500/5'>
+        <CardHeader className='space-y-4 text-center'>
+          <img
+            src='/images/terango-logo.png'
+            alt='TeranGO'
+            className='mx-auto h-11 w-auto'
+          />
+          <div className='space-y-1'>
+            <CardTitle className='text-xl font-semibold tracking-tight'>
+              Verify your number
+            </CardTitle>
+            <CardDescription className='text-base'>
+              We sent a 4-digit code to your phone number
+            </CardDescription>
           </div>
-          <CardTitle className='text-3xl font-bold tracking-tight'>
-            Enter OTP
-          </CardTitle>
-          <CardDescription className='text-base'>
-            We sent a 4-digit code to your phone number
-          </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleVerifyOTP} className='space-y-6'>
