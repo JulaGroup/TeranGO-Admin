@@ -44,9 +44,9 @@ import { Analytics } from "./components/analytics";
 /* ─── Quick action tiles ─── */
 const quickActions = [
   { label: "View Orders",      href: "/admin/orders",             icon: ShoppingCart, color: "text-blue-600   dark:text-blue-400",   bg: "bg-blue-50   dark:bg-blue-900/25" },
-  { label: "Manage Drivers",   href: "/drivers",                  icon: Truck,        color: "text-violet-600 dark:text-violet-400", bg: "bg-violet-50 dark:bg-violet-900/25" },
+  { label: "Manage Drivers",   href: "/admin/drivers",            icon: Truck,        color: "text-violet-600 dark:text-violet-400", bg: "bg-violet-50 dark:bg-violet-900/25" },
   { label: "Vendor Approvals", href: "/admin/vendor-applications",icon: Store,        color: "text-amber-600  dark:text-amber-400",  bg: "bg-amber-50  dark:bg-amber-900/25" },
-  { label: "Express Queue",    href: "/express",                  icon: Zap,          color: "text-orange-600 dark:text-orange-400", bg: "bg-orange-50 dark:bg-orange-900/25" },
+  { label: "Express Queue",    href: "/admin/express",            icon: Zap,          color: "text-orange-600 dark:text-orange-400", bg: "bg-orange-50 dark:bg-orange-900/25" },
   { label: "KerSpace",         href: "/admin/kerspace",           icon: Building2,    color: "text-teal-600   dark:text-teal-400",   bg: "bg-teal-50   dark:bg-teal-900/25" },
   { label: "TeranPro",         href: "/admin/teranpro",           icon: Briefcase,    color: "text-indigo-600 dark:text-indigo-400", bg: "bg-indigo-50 dark:bg-indigo-900/25" },
   { label: "Furniture",        href: "/admin/furniture",          icon: Sofa,         color: "text-rose-600   dark:text-rose-400",   bg: "bg-rose-50   dark:bg-rose-900/25" },

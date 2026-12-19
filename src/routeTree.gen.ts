@@ -12,25 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as VendorRouteImport } from './routes/_vendor'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
-import { Route as AuthenticatedExpressRouteImport } from './routes/_authenticated/express'
 import { Route as authUnauthorizedRouteImport } from './routes/(auth)/unauthorized'
-import { Route as authSignUpRouteImport } from './routes/(auth)/sign-up'
-import { Route as authSignIn2RouteImport } from './routes/(auth)/sign-in-2'
 import { Route as authSignInRouteImport } from './routes/(auth)/sign-in'
 import { Route as authOtpRouteImport } from './routes/(auth)/otp'
 import { Route as authLoginRouteImport } from './routes/(auth)/login'
 import { Route as authForgotPasswordRouteImport } from './routes/(auth)/forgot-password'
 import { Route as VendorVendorIndexRouteImport } from './routes/_vendor/vendor/index'
 import { Route as VendorSubscriptionIndexRouteImport } from './routes/_vendor/subscription/index'
-import { Route as AuthenticatedVendorsIndexRouteImport } from './routes/_authenticated/vendors/index'
-import { Route as AuthenticatedSubcategoriesIndexRouteImport } from './routes/_authenticated/subcategories/index'
-import { Route as AuthenticatedReportsIndexRouteImport } from './routes/_authenticated/reports/index'
-import { Route as AuthenticatedPaymentsIndexRouteImport } from './routes/_authenticated/payments/index'
-import { Route as AuthenticatedOrdersIndexRouteImport } from './routes/_authenticated/orders/index'
-import { Route as AuthenticatedDriversIndexRouteImport } from './routes/_authenticated/drivers/index'
-import { Route as AuthenticatedCustomersIndexRouteImport } from './routes/_authenticated/customers/index'
-import { Route as AuthenticatedCategoriesIndexRouteImport } from './routes/_authenticated/categories/index'
-import { Route as AuthenticatedAnalyticsIndexRouteImport } from './routes/_authenticated/analytics/index'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as VendorVendorStaffRouteImport } from './routes/_vendor/vendor/staff'
 import { Route as VendorVendorShiftsRouteImport } from './routes/_vendor/vendor/shifts'
@@ -80,7 +68,6 @@ import { Route as AuthenticatedAdminVendorsVendorIdRouteImport } from './routes/
 import { Route as AuthenticatedAdminTerangoStoreSettingsRouteImport } from './routes/_authenticated/admin/terango-store/settings'
 import { Route as AuthenticatedAdminTerangoStoreOrdersRouteImport } from './routes/_authenticated/admin/terango-store/orders'
 import { Route as AuthenticatedAdminDriversDriverIdRouteImport } from './routes/_authenticated/admin/drivers/$driverId'
-import { Route as AuthenticatedAdminAnalyticsAnalyticsIndexRouteImport } from './routes/_authenticated/admin/analytics/analytics/index'
 
 const VendorRoute = VendorRouteImport.update({
   id: '/_vendor',
@@ -95,24 +82,9 @@ const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedExpressRoute = AuthenticatedExpressRouteImport.update({
-  id: '/express',
-  path: '/express',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const authUnauthorizedRoute = authUnauthorizedRouteImport.update({
   id: '/(auth)/unauthorized',
   path: '/unauthorized',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const authSignUpRoute = authSignUpRouteImport.update({
-  id: '/(auth)/sign-up',
-  path: '/sign-up',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const authSignIn2Route = authSignIn2RouteImport.update({
-  id: '/(auth)/sign-in-2',
-  path: '/sign-in-2',
   getParentRoute: () => rootRouteImport,
 } as any)
 const authSignInRoute = authSignInRouteImport.update({
@@ -145,60 +117,6 @@ const VendorSubscriptionIndexRoute = VendorSubscriptionIndexRouteImport.update({
   path: '/subscription/',
   getParentRoute: () => VendorRoute,
 } as any)
-const AuthenticatedVendorsIndexRoute =
-  AuthenticatedVendorsIndexRouteImport.update({
-    id: '/vendors/',
-    path: '/vendors/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedSubcategoriesIndexRoute =
-  AuthenticatedSubcategoriesIndexRouteImport.update({
-    id: '/subcategories/',
-    path: '/subcategories/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedReportsIndexRoute =
-  AuthenticatedReportsIndexRouteImport.update({
-    id: '/reports/',
-    path: '/reports/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedPaymentsIndexRoute =
-  AuthenticatedPaymentsIndexRouteImport.update({
-    id: '/payments/',
-    path: '/payments/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedOrdersIndexRoute =
-  AuthenticatedOrdersIndexRouteImport.update({
-    id: '/orders/',
-    path: '/orders/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedDriversIndexRoute =
-  AuthenticatedDriversIndexRouteImport.update({
-    id: '/drivers/',
-    path: '/drivers/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedCustomersIndexRoute =
-  AuthenticatedCustomersIndexRouteImport.update({
-    id: '/customers/',
-    path: '/customers/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedCategoriesIndexRoute =
-  AuthenticatedCategoriesIndexRouteImport.update({
-    id: '/categories/',
-    path: '/categories/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedAnalyticsIndexRoute =
-  AuthenticatedAnalyticsIndexRouteImport.update({
-    id: '/analytics/',
-    path: '/analytics/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/admin/',
   path: '/admin/',
@@ -483,12 +401,6 @@ const AuthenticatedAdminDriversDriverIdRoute =
     path: '/admin/drivers/$driverId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedAdminAnalyticsAnalyticsIndexRoute =
-  AuthenticatedAdminAnalyticsAnalyticsIndexRouteImport.update({
-    id: '/admin/analytics/analytics/',
-    path: '/admin/analytics/analytics/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
@@ -496,10 +408,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof authLoginRoute
   '/otp': typeof authOtpRoute
   '/sign-in': typeof authSignInRoute
-  '/sign-in-2': typeof authSignIn2Route
-  '/sign-up': typeof authSignUpRoute
   '/unauthorized': typeof authUnauthorizedRoute
-  '/express': typeof AuthenticatedExpressRoute
   '/admin/delivery-settings': typeof AuthenticatedAdminDeliverySettingsRoute
   '/vendor/bookings': typeof VendorVendorBookingsRoute
   '/vendor/dashboard': typeof VendorVendorDashboardRoute
@@ -511,15 +420,6 @@ export interface FileRoutesByFullPath {
   '/vendor/shifts': typeof VendorVendorShiftsRoute
   '/vendor/staff': typeof VendorVendorStaffRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
-  '/analytics/': typeof AuthenticatedAnalyticsIndexRoute
-  '/categories/': typeof AuthenticatedCategoriesIndexRoute
-  '/customers/': typeof AuthenticatedCustomersIndexRoute
-  '/drivers/': typeof AuthenticatedDriversIndexRoute
-  '/orders/': typeof AuthenticatedOrdersIndexRoute
-  '/payments/': typeof AuthenticatedPaymentsIndexRoute
-  '/reports/': typeof AuthenticatedReportsIndexRoute
-  '/subcategories/': typeof AuthenticatedSubcategoriesIndexRoute
-  '/vendors/': typeof AuthenticatedVendorsIndexRoute
   '/subscription/': typeof VendorSubscriptionIndexRoute
   '/vendor/': typeof VendorVendorIndexRoute
   '/admin/drivers/$driverId': typeof AuthenticatedAdminDriversDriverIdRoute
@@ -560,7 +460,6 @@ export interface FileRoutesByFullPath {
   '/admin/vendor-applications/': typeof AuthenticatedAdminVendorApplicationsIndexRoute
   '/admin/vendor-settlements/': typeof AuthenticatedAdminVendorSettlementsIndexRoute
   '/admin/vendors/': typeof AuthenticatedAdminVendorsIndexRoute
-  '/admin/analytics/analytics/': typeof AuthenticatedAdminAnalyticsAnalyticsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AuthenticatedIndexRoute
@@ -568,10 +467,7 @@ export interface FileRoutesByTo {
   '/login': typeof authLoginRoute
   '/otp': typeof authOtpRoute
   '/sign-in': typeof authSignInRoute
-  '/sign-in-2': typeof authSignIn2Route
-  '/sign-up': typeof authSignUpRoute
   '/unauthorized': typeof authUnauthorizedRoute
-  '/express': typeof AuthenticatedExpressRoute
   '/admin/delivery-settings': typeof AuthenticatedAdminDeliverySettingsRoute
   '/vendor/bookings': typeof VendorVendorBookingsRoute
   '/vendor/dashboard': typeof VendorVendorDashboardRoute
@@ -583,15 +479,6 @@ export interface FileRoutesByTo {
   '/vendor/shifts': typeof VendorVendorShiftsRoute
   '/vendor/staff': typeof VendorVendorStaffRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
-  '/analytics': typeof AuthenticatedAnalyticsIndexRoute
-  '/categories': typeof AuthenticatedCategoriesIndexRoute
-  '/customers': typeof AuthenticatedCustomersIndexRoute
-  '/drivers': typeof AuthenticatedDriversIndexRoute
-  '/orders': typeof AuthenticatedOrdersIndexRoute
-  '/payments': typeof AuthenticatedPaymentsIndexRoute
-  '/reports': typeof AuthenticatedReportsIndexRoute
-  '/subcategories': typeof AuthenticatedSubcategoriesIndexRoute
-  '/vendors': typeof AuthenticatedVendorsIndexRoute
   '/subscription': typeof VendorSubscriptionIndexRoute
   '/vendor': typeof VendorVendorIndexRoute
   '/admin/drivers/$driverId': typeof AuthenticatedAdminDriversDriverIdRoute
@@ -632,7 +519,6 @@ export interface FileRoutesByTo {
   '/admin/vendor-applications': typeof AuthenticatedAdminVendorApplicationsIndexRoute
   '/admin/vendor-settlements': typeof AuthenticatedAdminVendorSettlementsIndexRoute
   '/admin/vendors': typeof AuthenticatedAdminVendorsIndexRoute
-  '/admin/analytics/analytics': typeof AuthenticatedAdminAnalyticsAnalyticsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -642,10 +528,7 @@ export interface FileRoutesById {
   '/(auth)/login': typeof authLoginRoute
   '/(auth)/otp': typeof authOtpRoute
   '/(auth)/sign-in': typeof authSignInRoute
-  '/(auth)/sign-in-2': typeof authSignIn2Route
-  '/(auth)/sign-up': typeof authSignUpRoute
   '/(auth)/unauthorized': typeof authUnauthorizedRoute
-  '/_authenticated/express': typeof AuthenticatedExpressRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
   '/_authenticated/admin/delivery-settings': typeof AuthenticatedAdminDeliverySettingsRoute
   '/_vendor/vendor/bookings': typeof VendorVendorBookingsRoute
@@ -658,15 +541,6 @@ export interface FileRoutesById {
   '/_vendor/vendor/shifts': typeof VendorVendorShiftsRoute
   '/_vendor/vendor/staff': typeof VendorVendorStaffRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
-  '/_authenticated/analytics/': typeof AuthenticatedAnalyticsIndexRoute
-  '/_authenticated/categories/': typeof AuthenticatedCategoriesIndexRoute
-  '/_authenticated/customers/': typeof AuthenticatedCustomersIndexRoute
-  '/_authenticated/drivers/': typeof AuthenticatedDriversIndexRoute
-  '/_authenticated/orders/': typeof AuthenticatedOrdersIndexRoute
-  '/_authenticated/payments/': typeof AuthenticatedPaymentsIndexRoute
-  '/_authenticated/reports/': typeof AuthenticatedReportsIndexRoute
-  '/_authenticated/subcategories/': typeof AuthenticatedSubcategoriesIndexRoute
-  '/_authenticated/vendors/': typeof AuthenticatedVendorsIndexRoute
   '/_vendor/subscription/': typeof VendorSubscriptionIndexRoute
   '/_vendor/vendor/': typeof VendorVendorIndexRoute
   '/_authenticated/admin/drivers/$driverId': typeof AuthenticatedAdminDriversDriverIdRoute
@@ -707,7 +581,6 @@ export interface FileRoutesById {
   '/_authenticated/admin/vendor-applications/': typeof AuthenticatedAdminVendorApplicationsIndexRoute
   '/_authenticated/admin/vendor-settlements/': typeof AuthenticatedAdminVendorSettlementsIndexRoute
   '/_authenticated/admin/vendors/': typeof AuthenticatedAdminVendorsIndexRoute
-  '/_authenticated/admin/analytics/analytics/': typeof AuthenticatedAdminAnalyticsAnalyticsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -717,10 +590,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/otp'
     | '/sign-in'
-    | '/sign-in-2'
-    | '/sign-up'
     | '/unauthorized'
-    | '/express'
     | '/admin/delivery-settings'
     | '/vendor/bookings'
     | '/vendor/dashboard'
@@ -732,15 +602,6 @@ export interface FileRouteTypes {
     | '/vendor/shifts'
     | '/vendor/staff'
     | '/admin/'
-    | '/analytics/'
-    | '/categories/'
-    | '/customers/'
-    | '/drivers/'
-    | '/orders/'
-    | '/payments/'
-    | '/reports/'
-    | '/subcategories/'
-    | '/vendors/'
     | '/subscription/'
     | '/vendor/'
     | '/admin/drivers/$driverId'
@@ -781,7 +642,6 @@ export interface FileRouteTypes {
     | '/admin/vendor-applications/'
     | '/admin/vendor-settlements/'
     | '/admin/vendors/'
-    | '/admin/analytics/analytics/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -789,10 +649,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/otp'
     | '/sign-in'
-    | '/sign-in-2'
-    | '/sign-up'
     | '/unauthorized'
-    | '/express'
     | '/admin/delivery-settings'
     | '/vendor/bookings'
     | '/vendor/dashboard'
@@ -804,15 +661,6 @@ export interface FileRouteTypes {
     | '/vendor/shifts'
     | '/vendor/staff'
     | '/admin'
-    | '/analytics'
-    | '/categories'
-    | '/customers'
-    | '/drivers'
-    | '/orders'
-    | '/payments'
-    | '/reports'
-    | '/subcategories'
-    | '/vendors'
     | '/subscription'
     | '/vendor'
     | '/admin/drivers/$driverId'
@@ -853,7 +701,6 @@ export interface FileRouteTypes {
     | '/admin/vendor-applications'
     | '/admin/vendor-settlements'
     | '/admin/vendors'
-    | '/admin/analytics/analytics'
   id:
     | '__root__'
     | '/_authenticated'
@@ -862,10 +709,7 @@ export interface FileRouteTypes {
     | '/(auth)/login'
     | '/(auth)/otp'
     | '/(auth)/sign-in'
-    | '/(auth)/sign-in-2'
-    | '/(auth)/sign-up'
     | '/(auth)/unauthorized'
-    | '/_authenticated/express'
     | '/_authenticated/'
     | '/_authenticated/admin/delivery-settings'
     | '/_vendor/vendor/bookings'
@@ -878,15 +722,6 @@ export interface FileRouteTypes {
     | '/_vendor/vendor/shifts'
     | '/_vendor/vendor/staff'
     | '/_authenticated/admin/'
-    | '/_authenticated/analytics/'
-    | '/_authenticated/categories/'
-    | '/_authenticated/customers/'
-    | '/_authenticated/drivers/'
-    | '/_authenticated/orders/'
-    | '/_authenticated/payments/'
-    | '/_authenticated/reports/'
-    | '/_authenticated/subcategories/'
-    | '/_authenticated/vendors/'
     | '/_vendor/subscription/'
     | '/_vendor/vendor/'
     | '/_authenticated/admin/drivers/$driverId'
@@ -927,7 +762,6 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/vendor-applications/'
     | '/_authenticated/admin/vendor-settlements/'
     | '/_authenticated/admin/vendors/'
-    | '/_authenticated/admin/analytics/analytics/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -937,8 +771,6 @@ export interface RootRouteChildren {
   authLoginRoute: typeof authLoginRoute
   authOtpRoute: typeof authOtpRoute
   authSignInRoute: typeof authSignInRoute
-  authSignIn2Route: typeof authSignIn2Route
-  authSignUpRoute: typeof authSignUpRoute
   authUnauthorizedRoute: typeof authUnauthorizedRoute
 }
 
@@ -965,32 +797,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/express': {
-      id: '/_authenticated/express'
-      path: '/express'
-      fullPath: '/express'
-      preLoaderRoute: typeof AuthenticatedExpressRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/(auth)/unauthorized': {
       id: '/(auth)/unauthorized'
       path: '/unauthorized'
       fullPath: '/unauthorized'
       preLoaderRoute: typeof authUnauthorizedRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(auth)/sign-up': {
-      id: '/(auth)/sign-up'
-      path: '/sign-up'
-      fullPath: '/sign-up'
-      preLoaderRoute: typeof authSignUpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(auth)/sign-in-2': {
-      id: '/(auth)/sign-in-2'
-      path: '/sign-in-2'
-      fullPath: '/sign-in-2'
-      preLoaderRoute: typeof authSignIn2RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(auth)/sign-in': {
@@ -1034,69 +845,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/subscription/'
       preLoaderRoute: typeof VendorSubscriptionIndexRouteImport
       parentRoute: typeof VendorRoute
-    }
-    '/_authenticated/vendors/': {
-      id: '/_authenticated/vendors/'
-      path: '/vendors'
-      fullPath: '/vendors/'
-      preLoaderRoute: typeof AuthenticatedVendorsIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/subcategories/': {
-      id: '/_authenticated/subcategories/'
-      path: '/subcategories'
-      fullPath: '/subcategories/'
-      preLoaderRoute: typeof AuthenticatedSubcategoriesIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/reports/': {
-      id: '/_authenticated/reports/'
-      path: '/reports'
-      fullPath: '/reports/'
-      preLoaderRoute: typeof AuthenticatedReportsIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/payments/': {
-      id: '/_authenticated/payments/'
-      path: '/payments'
-      fullPath: '/payments/'
-      preLoaderRoute: typeof AuthenticatedPaymentsIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/orders/': {
-      id: '/_authenticated/orders/'
-      path: '/orders'
-      fullPath: '/orders/'
-      preLoaderRoute: typeof AuthenticatedOrdersIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/drivers/': {
-      id: '/_authenticated/drivers/'
-      path: '/drivers'
-      fullPath: '/drivers/'
-      preLoaderRoute: typeof AuthenticatedDriversIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/customers/': {
-      id: '/_authenticated/customers/'
-      path: '/customers'
-      fullPath: '/customers/'
-      preLoaderRoute: typeof AuthenticatedCustomersIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/categories/': {
-      id: '/_authenticated/categories/'
-      path: '/categories'
-      fullPath: '/categories/'
-      preLoaderRoute: typeof AuthenticatedCategoriesIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/analytics/': {
-      id: '/_authenticated/analytics/'
-      path: '/analytics'
-      fullPath: '/analytics/'
-      preLoaderRoute: typeof AuthenticatedAnalyticsIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
@@ -1441,30 +1189,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminDriversDriverIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/admin/analytics/analytics/': {
-      id: '/_authenticated/admin/analytics/analytics/'
-      path: '/admin/analytics/analytics'
-      fullPath: '/admin/analytics/analytics/'
-      preLoaderRoute: typeof AuthenticatedAdminAnalyticsAnalyticsIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
-  AuthenticatedExpressRoute: typeof AuthenticatedExpressRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
   AuthenticatedAdminDeliverySettingsRoute: typeof AuthenticatedAdminDeliverySettingsRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
-  AuthenticatedAnalyticsIndexRoute: typeof AuthenticatedAnalyticsIndexRoute
-  AuthenticatedCategoriesIndexRoute: typeof AuthenticatedCategoriesIndexRoute
-  AuthenticatedCustomersIndexRoute: typeof AuthenticatedCustomersIndexRoute
-  AuthenticatedDriversIndexRoute: typeof AuthenticatedDriversIndexRoute
-  AuthenticatedOrdersIndexRoute: typeof AuthenticatedOrdersIndexRoute
-  AuthenticatedPaymentsIndexRoute: typeof AuthenticatedPaymentsIndexRoute
-  AuthenticatedReportsIndexRoute: typeof AuthenticatedReportsIndexRoute
-  AuthenticatedSubcategoriesIndexRoute: typeof AuthenticatedSubcategoriesIndexRoute
-  AuthenticatedVendorsIndexRoute: typeof AuthenticatedVendorsIndexRoute
   AuthenticatedAdminDriversDriverIdRoute: typeof AuthenticatedAdminDriversDriverIdRoute
   AuthenticatedAdminTerangoStoreOrdersRoute: typeof AuthenticatedAdminTerangoStoreOrdersRoute
   AuthenticatedAdminTerangoStoreSettingsRoute: typeof AuthenticatedAdminTerangoStoreSettingsRoute
@@ -1503,24 +1234,13 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminVendorApplicationsIndexRoute: typeof AuthenticatedAdminVendorApplicationsIndexRoute
   AuthenticatedAdminVendorSettlementsIndexRoute: typeof AuthenticatedAdminVendorSettlementsIndexRoute
   AuthenticatedAdminVendorsIndexRoute: typeof AuthenticatedAdminVendorsIndexRoute
-  AuthenticatedAdminAnalyticsAnalyticsIndexRoute: typeof AuthenticatedAdminAnalyticsAnalyticsIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedExpressRoute: AuthenticatedExpressRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
   AuthenticatedAdminDeliverySettingsRoute:
     AuthenticatedAdminDeliverySettingsRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
-  AuthenticatedAnalyticsIndexRoute: AuthenticatedAnalyticsIndexRoute,
-  AuthenticatedCategoriesIndexRoute: AuthenticatedCategoriesIndexRoute,
-  AuthenticatedCustomersIndexRoute: AuthenticatedCustomersIndexRoute,
-  AuthenticatedDriversIndexRoute: AuthenticatedDriversIndexRoute,
-  AuthenticatedOrdersIndexRoute: AuthenticatedOrdersIndexRoute,
-  AuthenticatedPaymentsIndexRoute: AuthenticatedPaymentsIndexRoute,
-  AuthenticatedReportsIndexRoute: AuthenticatedReportsIndexRoute,
-  AuthenticatedSubcategoriesIndexRoute: AuthenticatedSubcategoriesIndexRoute,
-  AuthenticatedVendorsIndexRoute: AuthenticatedVendorsIndexRoute,
   AuthenticatedAdminDriversDriverIdRoute:
     AuthenticatedAdminDriversDriverIdRoute,
   AuthenticatedAdminTerangoStoreOrdersRoute:
@@ -1581,8 +1301,6 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminVendorSettlementsIndexRoute:
     AuthenticatedAdminVendorSettlementsIndexRoute,
   AuthenticatedAdminVendorsIndexRoute: AuthenticatedAdminVendorsIndexRoute,
-  AuthenticatedAdminAnalyticsAnalyticsIndexRoute:
-    AuthenticatedAdminAnalyticsAnalyticsIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -1626,8 +1344,6 @@ const rootRouteChildren: RootRouteChildren = {
   authLoginRoute: authLoginRoute,
   authOtpRoute: authOtpRoute,
   authSignInRoute: authSignInRoute,
-  authSignIn2Route: authSignIn2Route,
-  authSignUpRoute: authSignUpRoute,
   authUnauthorizedRoute: authUnauthorizedRoute,
 }
 export const routeTree = rootRouteImport

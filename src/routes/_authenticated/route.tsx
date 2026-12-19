@@ -8,7 +8,7 @@ export const Route = createFileRoute('/_authenticated')({
 
     if (!token || !userStr) {
       throw redirect({
-        to: '/login',
+        to: '/sign-in',
       })
     }
 
@@ -24,7 +24,7 @@ export const Route = createFileRoute('/_authenticated')({
       }
       // Other roles go to login
       throw redirect({
-        to: '/login',
+        to: '/sign-in',
       })
     }
 

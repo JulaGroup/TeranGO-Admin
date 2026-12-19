@@ -7,7 +7,7 @@ export const requireAuth = () => {
   
   if (!token || !userStr) {
     throw redirect({
-      to: '/login',
+      to: '/sign-in',
       search: {
         redirect: window.location.pathname,
       },
@@ -58,7 +58,7 @@ export const useRequireAuth = () => {
   const { isAuthenticated, user } = useAuthStore()
   
   if (!isAuthenticated || !user) {
-    throw redirect({ to: '/login' })
+    throw redirect({ to: '/sign-in' })
   }
   
   return user
