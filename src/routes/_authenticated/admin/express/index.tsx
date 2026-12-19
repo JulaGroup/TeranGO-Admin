@@ -29,6 +29,7 @@ import {
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import {
   Table,
   TableBody,
@@ -854,6 +855,8 @@ const ExpressDeliveryManagement: React.FC = () => {
   const [selectedDelivery, setSelectedDelivery] =
     useState<ExpressDelivery | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
+  const [cancelTarget, setCancelTarget] = useState<string | null>(null);
+  const [cancelReason, setCancelReason] = useState("");
   const queryClient = useQueryClient();
 
   // ── Queries ──────────────────────────────────────────────────────────────────
@@ -1130,9 +1133,8 @@ const ExpressDeliveryManagement: React.FC = () => {
   };
 
   const handleCancelFromRow = (id: string) => {
-    const reason = window.prompt("Reason for cancelling this delivery:");
-    if (reason === null) return;
-    cancelDeliveryMutation.mutate({ id, reason: reason || undefined });
+    setCancelReason("");
+    setCancelTarget(id);
   };
 
   // ── Render ───────────────────────────────────────────────────────────────────
@@ -1964,6 +1966,36 @@ const ExpressDeliveryManagement: React.FC = () => {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <ConfirmDialog
+        open={!!cancelTarget}
+        onOpenChange={(open) => !open && setCancelTarget(null)}
+        title="Cancel this delivery?"
+        desc="The customer and driver will be notified. You can add an optional reason below."
+        confirmText="Cancel delivery"
+        destructive
+        isLoading={cancelDeliveryMutation.isPending}
+        handleConfirm={() => {
+          if (cancelTarget) {
+            cancelDeliveryMutation.mutate({
+              id: cancelTarget,
+              reason: cancelReason.trim() || undefined,
+            });
+          }
+          setCancelTarget(null);
+        }}
+      >
+        <div className="space-y-2">
+          <Label htmlFor="cancel-reason">Reason (optional)</Label>
+          <Textarea
+            id="cancel-reason"
+            value={cancelReason}
+            onChange={(e) => setCancelReason(e.target.value)}
+            placeholder="e.g. no driver available, customer requested"
+            rows={3}
+          />
+        </div>
+      </ConfirmDialog>
     </div>
       </Main>
     </>

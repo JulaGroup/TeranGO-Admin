@@ -41,6 +41,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
 import ProductCard from "@/components/product-card";
 import { ProductsGridSkeleton } from "@/components/product-skeleton";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 
 export const Route = createFileRoute("/_vendor/vendor/menu")({
   component: VendorMenu,
@@ -263,6 +264,7 @@ function VendorMenu() {
   const [activeView, setActiveView] = useState<"MENU" | "PRODUCTS">(() =>
     restaurant ? "MENU" : shop ? "PRODUCTS" : "MENU",
   );
+  const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
 
   const hasBothBusinessTypes = Boolean(restaurant && shop);
   const effectiveView =
@@ -636,9 +638,7 @@ function VendorMenu() {
   };
 
   const handleDelete = (id: string) => {
-    if (confirm("Are you sure you want to delete this item?")) {
-      deleteMutation.mutate(id);
-    }
+    setDeleteTarget(id);
   };
 
   const handleCloseModal = () => {
@@ -1400,6 +1400,20 @@ function VendorMenu() {
             </form>
           </DialogContent>
         </Dialog>
+
+        <ConfirmDialog
+          open={!!deleteTarget}
+          onOpenChange={(open) => !open && setDeleteTarget(null)}
+          title="Delete this item?"
+          desc="This removes the menu item. This action cannot be undone."
+          confirmText="Delete"
+          destructive
+          isLoading={deleteMutation.isPending}
+          handleConfirm={() => {
+            if (deleteTarget) deleteMutation.mutate(deleteTarget);
+            setDeleteTarget(null);
+          }}
+        />
       </div>
     </div>
   );
@@ -1411,6 +1425,7 @@ function VendorMenu() {
 
 function ShopProductManager({ shop }: { shop: VendorShop }) {
   const queryClient = useQueryClient();
+  const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [filterAvailability, setFilterAvailability] = useState("all");
@@ -1713,10 +1728,7 @@ function ShopProductManager({ shop }: { shop: VendorShop }) {
   };
 
   const handleDelete = (productId: string) => {
-    if (!window.confirm("Delete this product? This action cannot be undone.")) {
-      return;
-    }
-    deleteProductMutation.mutate(productId);
+    setDeleteTarget(productId);
   };
 
   const handleToggleAvailability = (product: ShopProduct) => {
@@ -2356,6 +2368,20 @@ function ShopProductManager({ shop }: { shop: VendorShop }) {
             </form>
           </DialogContent>
         </Dialog>
+
+        <ConfirmDialog
+          open={!!deleteTarget}
+          onOpenChange={(open) => !open && setDeleteTarget(null)}
+          title="Delete this product?"
+          desc="This removes the product from your shop. This action cannot be undone."
+          confirmText="Delete"
+          destructive
+          isLoading={deleteProductMutation.isPending}
+          handleConfirm={() => {
+            if (deleteTarget) deleteProductMutation.mutate(deleteTarget);
+            setDeleteTarget(null);
+          }}
+        />
       </div>
     </div>
   );
