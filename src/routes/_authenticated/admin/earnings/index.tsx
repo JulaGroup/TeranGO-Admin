@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { ConfirmDialog } from "@/components/confirm-dialog";
+import { PageHeader } from "@/components/page-header";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -451,6 +453,7 @@ function TransactionsLedger({ period }: { period: Period }) {
 
 function FinancePage() {
   const [period, setPeriod] = useState<Period>("month");
+  const [showBackfillConfirm, setShowBackfillConfirm] = useState(false);
   const queryClient = useQueryClient();
 
   // Maintenance: create missing VendorEarning ledger records for orders
@@ -541,17 +544,12 @@ function FinancePage() {
 
       <Main>
         <div className="space-y-6">
-          {/* Page Header */}
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight">
-                Finance Overview
-              </h1>
-              <p className="text-sm text-muted-foreground mt-1">
-                All revenue streams and platform earnings at a glance
-              </p>
-            </div>
-            <div className="flex items-center gap-2">
+          <PageHeader
+            title="Finance Overview"
+            description="All revenue streams and platform earnings at a glance"
+            icon={TrendingUp}
+            actions={
+              <div className="flex items-center gap-2">
               <Select
                 value={period}
                 onValueChange={(v) => setPeriod(v as Period)}
@@ -582,15 +580,7 @@ function FinancePage() {
                 variant="outline"
                 size="sm"
                 className="h-9"
-                onClick={() => {
-                  if (
-                    window.confirm(
-                      "Scan for delivered orders missing from the vendor earnings ledger and create their records? Safe to run — already-recorded orders are skipped.",
-                    )
-                  ) {
-                    backfillMutation.mutate();
-                  }
-                }}
+                onClick={() => setShowBackfillConfirm(true)}
                 disabled={backfillMutation.isPending}
                 title="Create missing vendor earning records for delivered orders"
               >
@@ -600,7 +590,8 @@ function FinancePage() {
                 {backfillMutation.isPending ? "Fixing…" : "Fix Earnings"}
               </Button>
             </div>
-          </div>
+            }
+          />
 
           {/* Net Revenue Hero Card */}
           <Card className="border-0 bg-gradient-to-br from-violet-600 to-violet-800 text-white shadow-lg">
@@ -1178,6 +1169,19 @@ function FinancePage() {
           <TransactionsLedger period={period} />
         </div>
       </Main>
+
+      <ConfirmDialog
+        open={showBackfillConfirm}
+        onOpenChange={setShowBackfillConfirm}
+        title="Fix vendor earnings?"
+        desc="Scan for delivered orders missing from the vendor earnings ledger and create their records. Safe to run — already-recorded orders are skipped."
+        confirmText="Run fix"
+        isLoading={backfillMutation.isPending}
+        handleConfirm={() => {
+          backfillMutation.mutate();
+          setShowBackfillConfirm(false);
+        }}
+      />
     </>
   );
 }

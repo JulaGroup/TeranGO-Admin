@@ -47,6 +47,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
 import { TopNav } from "@/components/layout/top-nav";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { Search } from "@/components/search";
@@ -155,14 +156,11 @@ function SettlementsPage() {
 
       <Main>
         <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight">Settlement Requests</h1>
-              <p className="text-muted-foreground text-sm mt-1">
-                Review and approve driver payout requests. Settle manually via Wave.
-              </p>
-            </div>
-            <div className="flex gap-2">
+          <PageHeader
+            title="Settlement Requests"
+            description="Review and approve driver payout requests. Settle manually via Wave."
+            icon={DollarSign}
+            actions={
               <Select
                 value={statusFilter}
                 onValueChange={(v) => {
@@ -180,8 +178,8 @@ function SettlementsPage() {
                   <SelectItem value="REJECTED">Rejected</SelectItem>
                 </SelectContent>
               </Select>
-            </div>
-          </div>
+            }
+          />
 
           <Card className="shadow-sm overflow-hidden">
             <CardHeader className="border-b pb-4">

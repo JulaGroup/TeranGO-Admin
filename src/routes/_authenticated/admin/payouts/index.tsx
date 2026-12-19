@@ -37,6 +37,7 @@ import {
 } from "@/components/ui/select";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
 import { TopNav } from "@/components/layout/top-nav";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { Search } from "@/components/search";
@@ -159,33 +160,27 @@ function AdminPayoutsPage() {
 
       <Main>
         <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
-                <Zap className="h-6 w-6 text-amber-500" />
-                Vendor Payouts
-              </h1>
-              <p className="text-sm text-muted-foreground">
-                Money sent to vendors via Wave automatically after each order is
-                paid. Vendors not on auto-payout settle through Vendor
-                Settlements instead.
-              </p>
-            </div>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => {
-                refetch();
-                counts.refetch();
-              }}
-              disabled={isFetching}
-            >
-              <RotateCw
-                className={`mr-2 h-4 w-4 ${isFetching ? "animate-spin" : ""}`}
-              />
-              Refresh
-            </Button>
-          </div>
+          <PageHeader
+            title="Vendor Payouts"
+            description="Money sent to vendors via Wave automatically after each order is paid. Vendors not on auto-payout settle through Vendor Settlements instead."
+            icon={Zap}
+            actions={
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  refetch();
+                  counts.refetch();
+                }}
+                disabled={isFetching}
+              >
+                <RotateCw
+                  className={`mr-2 h-4 w-4 ${isFetching ? "animate-spin" : ""}`}
+                />
+                Refresh
+              </Button>
+            }
+          />
 
           <div className="grid gap-4 sm:grid-cols-3">
             <Card>

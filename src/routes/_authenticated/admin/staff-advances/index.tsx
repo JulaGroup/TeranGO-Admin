@@ -41,6 +41,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { Search } from "@/components/search";
 import { ThemeSwitch } from "@/components/theme-switch";
@@ -150,20 +151,18 @@ function StaffAdvancesPage() {
         </div>
       </Header>
       <Main>
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">
-              Staff Advances
-            </h1>
-            <p className="text-muted-foreground">
-              Track money staff fronted out of pocket (vendor settlements,
-              wholesale purchases) so it gets reimbursed.
-            </p>
-          </div>
-          <Button onClick={() => setIsAddOpen(true)}>
-            <Plus className="h-4 w-4 mr-1" />
-            Record Advance
-          </Button>
+        <div className="mb-6">
+          <PageHeader
+            title="Staff Advances"
+            description="Track money staff fronted out of pocket (vendor settlements, wholesale purchases) so it gets reimbursed."
+            icon={Wallet}
+            actions={
+              <Button onClick={() => setIsAddOpen(true)}>
+                <Plus className="h-4 w-4 mr-1" />
+                Record Advance
+              </Button>
+            }
+          />
         </div>
 
         <div className="grid gap-4 md:grid-cols-3 mb-6">
