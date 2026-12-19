@@ -24,6 +24,7 @@ import { toast } from "sonner";
 import { Star, Eye, TrendingUp, Calendar } from "lucide-react";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { adminApi } from "@/lib/api";
@@ -180,15 +181,11 @@ function AdminFeaturedPage() {
 
       <Main>
     <div className="container mx-auto space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Featured Vendors</h1>
-          <p className="text-muted-foreground text-sm mt-1">
-            Manage featured placements and priority listings for vendors
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        title="Featured Vendors"
+        description="Manage featured placements and priority listings for vendors"
+        icon={Star}
+      />
 
       {/* Stats Cards */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">

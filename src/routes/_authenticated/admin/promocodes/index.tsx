@@ -44,6 +44,7 @@ import {
 } from "@/components/ui/table";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
 import { TopNav } from "@/components/layout/top-nav";
 
 // route
@@ -231,20 +232,17 @@ function PromoCodesPage() {
       <TopNav links={topNav} />
       <Main>
         <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight">Promo Codes</h1>
-              <p className="text-muted-foreground text-sm mt-1">
-                Manage discount codes, offers, and promotional campaigns.
-              </p>
-            </div>
-            <div className="flex gap-2">
+          <PageHeader
+            title="Promo Codes"
+            description="Manage discount codes, offers, and promotional campaigns."
+            icon={Tag}
+            actions={
               <Button onClick={openNew} size="sm">
                 <Plus className="h-4 w-4 mr-1" />
                 New Code
               </Button>
-            </div>
-          </div>
+            }
+          />
 
           <Card className="shadow-sm overflow-hidden">
             <CardHeader className="border-b pb-4">

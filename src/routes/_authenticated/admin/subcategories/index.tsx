@@ -57,6 +57,7 @@ import {
 import { ConfigDrawer } from "@/components/config-drawer";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
 import { TopNav } from "@/components/layout/top-nav";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { Search as SearchInput } from "@/components/search";
@@ -334,23 +335,17 @@ function SubCategoriesPage() {
 
       <Main>
         <div className="space-y-6">
-          {/* Header */}
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight">
-                Subcategories
-              </h1>
-              <p className="text-muted-foreground text-sm mt-1">
-                Manage product subcategories
-              </p>
-            </div>
-            <div className="flex gap-2">
+          <PageHeader
+            title="Subcategories"
+            description="Manage product subcategories"
+            icon={Folder}
+            actions={
               <Button onClick={handleAddSubCategory} className="gap-2">
                 <Plus className="h-4 w-4" />
                 Add Subcategory
               </Button>
-            </div>
-          </div>
+            }
+          />
 
           {/* Stats Cards */}
           <div className="grid gap-4 md:grid-cols-3">

@@ -53,6 +53,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { ThemeSwitch } from "@/components/theme-switch";
 
@@ -368,29 +369,27 @@ function AdminSubscriptionsPage() {
 
       <Main>
     <div className="container mx-auto space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Subscription Management</h1>
-          <p className="text-muted-foreground text-sm mt-1">
-            Monitor and manage all vendor subscriptions
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <Button
-            onClick={() => forceTrialAllMutation.mutate()}
-            variant="outline"
-            disabled={forceTrialAllMutation.isPending}
-          >
-            <Gift className="h-4 w-4 mr-2" />
-            Force Trial For All
-          </Button>
-          <Button onClick={() => refetch()} variant="outline">
-            <RefreshCw className="h-4 w-4 mr-2" />
-            Refresh
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        title="Subscription Management"
+        description="Monitor and manage all vendor subscriptions"
+        icon={Crown}
+        actions={
+          <div className="flex gap-2">
+            <Button
+              onClick={() => forceTrialAllMutation.mutate()}
+              variant="outline"
+              disabled={forceTrialAllMutation.isPending}
+            >
+              <Gift className="h-4 w-4 mr-2" />
+              Force Trial For All
+            </Button>
+            <Button onClick={() => refetch()} variant="outline">
+              <RefreshCw className="h-4 w-4 mr-2" />
+              Refresh
+            </Button>
+          </div>
+        }
+      />
 
       {/* Stats Cards */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">

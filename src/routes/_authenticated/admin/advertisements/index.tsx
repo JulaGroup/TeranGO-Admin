@@ -21,6 +21,7 @@ import { toast } from 'sonner'
 import { api } from '@/lib/api'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
+import { PageHeader } from '@/components/page-header'
 import { ProfileDropdown } from '@/components/profile-dropdown'
 import { ThemeSwitch } from '@/components/theme-switch'
 import { Badge } from '@/components/ui/badge'
@@ -458,24 +459,17 @@ function AdvertisementsPage() {
 
       <Main>
     <div className='space-y-6'>
-      {/* Header */}
-      <div className='flex items-center justify-between'>
-        <div>
-          <h1 className='text-2xl font-bold tracking-tight flex items-center gap-2'>
-            <Megaphone className='text-primary h-6 w-6' />
-            Advertisements
-          </h1>
-          <p className='text-muted-foreground text-sm mt-1'>
-            Manage promotional banners and advertisements across the app
-          </p>
-        </div>
-        <div className='flex gap-2'>
+      <PageHeader
+        title='Advertisements'
+        description='Manage promotional banners and advertisements across the app'
+        icon={Megaphone}
+        actions={
           <Button onClick={() => setShowCreateDialog(true)}>
             <Plus className='mr-2 h-4 w-4' />
             Create Advertisement
           </Button>
-        </div>
-      </div>
+        }
+      />
 
       {/* Stats Cards */}
       <div className='grid gap-4 md:grid-cols-2 lg:grid-cols-4'>
