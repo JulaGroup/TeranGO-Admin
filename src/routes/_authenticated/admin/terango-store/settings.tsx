@@ -31,6 +31,7 @@ import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
+import { PageHeader } from '@/components/page-header'
 import { TopNav } from '@/components/layout/top-nav'
 import { ProfileDropdown } from '@/components/profile-dropdown'
 import { ThemeSwitch } from '@/components/theme-switch'
@@ -379,21 +380,11 @@ function TerangoStoreSettings() {
 
       <Main>
         <form onSubmit={handleSave} className='space-y-6'>
-          {/* Header */}
-          <div className='flex items-center justify-between'>
-            <div className='flex items-center gap-3'>
-              <div className='rounded-lg bg-gradient-to-br from-orange-500 to-orange-600 p-3'>
-                <Crown className='h-6 w-6 text-white' />
-              </div>
-              <div>
-                <h1 className='text-3xl font-bold tracking-tight'>
-                  Store Settings
-                </h1>
-                <p className='text-muted-foreground'>
-                  Configure your TeranGO Official Store
-                </p>
-              </div>
-            </div>
+          <PageHeader
+            title='Store Settings'
+            description='Configure your TeranGO Official Store'
+            icon={Crown}
+            actions={
             <div className='flex gap-2'>
               {isEditing ? (
                 <>
@@ -424,7 +415,8 @@ function TerangoStoreSettings() {
                 </Button>
               )}
             </div>
-          </div>
+            }
+          />
 
           <div className='grid gap-6 lg:grid-cols-2'>
             {/* Store Images */}

@@ -24,6 +24,8 @@ import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { Badge } from "@/components/ui/badge";
@@ -125,6 +127,8 @@ export const Route = createFileRoute("/_authenticated/admin/terango-products/")(
 
 function TerangoProductsPage() {
   const queryClient = useQueryClient();
+  const [makeAllConfirm, setMakeAllConfirm] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [filterSubCategory, setFilterSubCategory] = useState<string>("all");
   const [filterAvailability, setFilterAvailability] = useState<string>("all");
@@ -509,44 +513,31 @@ function TerangoProductsPage() {
 
       <Main>
     <div className="container mx-auto space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="flex items-center gap-2 text-3xl font-bold">
-            <Crown className="h-8 w-8 text-yellow-500" />
-            TeranGO Official Products
-          </h1>
-          <p className="text-muted-foreground mt-1">
-            Manage products sold directly by TeranGO
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <Button
-            variant="outline"
-            onClick={() => {
-              if (
-                confirm(
-                  "Mark every official store product as available?",
-                )
-              ) {
-                makeAllAvailableMutation.mutate();
-              }
-            }}
-            disabled={makeAllAvailableMutation.isPending}
-          >
-            <CheckCircle className="mr-2 h-4 w-4" />
-            Make All Available
-          </Button>
-          <Button variant="outline" onClick={() => setupMutation.mutate()}>
-            <RefreshCw className="mr-2 h-4 w-4" />
-            Setup Store
-          </Button>
-          <Button onClick={openCreateDialog}>
-            <Plus className="mr-2 h-4 w-4" />
-            Add Product
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        title="TeranGO Official Products"
+        description="Manage products sold directly by TeranGO"
+        icon={Crown}
+        actions={
+          <div className="flex flex-wrap gap-2">
+            <Button
+              variant="outline"
+              onClick={() => setMakeAllConfirm(true)}
+              disabled={makeAllAvailableMutation.isPending}
+            >
+              <CheckCircle className="mr-2 h-4 w-4" />
+              Make All Available
+            </Button>
+            <Button variant="outline" onClick={() => setupMutation.mutate()}>
+              <RefreshCw className="mr-2 h-4 w-4" />
+              Setup Store
+            </Button>
+            <Button onClick={openCreateDialog}>
+              <Plus className="mr-2 h-4 w-4" />
+              Add Product
+            </Button>
+          </div>
+        }
+      />
 
       {/* Stats Cards */}
       <div className="grid gap-4 md:grid-cols-5">
@@ -969,15 +960,7 @@ function TerangoProductsPage() {
                             {product.isFeatured ? "Unfeature" : "Feature"}
                           </DropdownMenuItem>
                           <DropdownMenuItem
-                            onClick={() => {
-                              if (
-                                confirm(
-                                  "Are you sure you want to delete this product?",
-                                )
-                              ) {
-                                deleteMutation.mutate(product.id);
-                              }
-                            }}
+                            onClick={() => setDeleteTarget(product.id)}
                             className="text-red-600"
                           >
                             <Trash2 className="mr-2 h-4 w-4" />
@@ -1363,6 +1346,33 @@ function TerangoProductsPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <ConfirmDialog
+        open={makeAllConfirm}
+        onOpenChange={setMakeAllConfirm}
+        title="Make all products available?"
+        desc="Every official store product will be marked as available for customers."
+        confirmText="Make all available"
+        isLoading={makeAllAvailableMutation.isPending}
+        handleConfirm={() => {
+          makeAllAvailableMutation.mutate();
+          setMakeAllConfirm(false);
+        }}
+      />
+
+      <ConfirmDialog
+        open={!!deleteTarget}
+        onOpenChange={(open) => !open && setDeleteTarget(null)}
+        title="Delete this product?"
+        desc="This permanently removes the product from the official store."
+        confirmText="Delete"
+        destructive
+        isLoading={deleteMutation.isPending}
+        handleConfirm={() => {
+          if (deleteTarget) deleteMutation.mutate(deleteTarget);
+          setDeleteTarget(null);
+        }}
+      />
     </div>
       </Main>
     </>

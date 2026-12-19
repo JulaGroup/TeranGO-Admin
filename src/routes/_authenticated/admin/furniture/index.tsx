@@ -39,6 +39,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
 import { TopNav } from "@/components/layout/top-nav";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { ThemeSwitch } from "@/components/theme-switch";
@@ -510,31 +511,28 @@ function FurniturePage() {
       </Header>
 
       <Main>
-        {/* Page header */}
-        <div className="mb-6 flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-bold flex items-center gap-2">
-              <Sofa className="h-6 w-6 text-orange-500" />
-              Furniture Marketplace
-            </h1>
-            <p className="text-muted-foreground text-sm mt-1">
-              Manage seller listings, categories and commission structure
-            </p>
-          </div>
-          <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={() => { refetchListings(); refetchCats(); }}>
-              <RefreshCw className="h-4 w-4 mr-1" /> Refresh
-            </Button>
-            {activeTab === "listings" ? (
-              <Button size="sm" onClick={() => setListingDialog({ open: true })}>
-                <Plus className="h-4 w-4 mr-1" /> Add Listing
-              </Button>
-            ) : (
-              <Button size="sm" onClick={() => setCategoryDialog({ open: true })}>
-                <Plus className="h-4 w-4 mr-1" /> Add Category
-              </Button>
-            )}
-          </div>
+        <div className="mb-6">
+          <PageHeader
+            title="Furniture Marketplace"
+            description="Manage seller listings, categories and commission structure"
+            icon={Sofa}
+            actions={
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm" onClick={() => { refetchListings(); refetchCats(); }}>
+                  <RefreshCw className="h-4 w-4 mr-1" /> Refresh
+                </Button>
+                {activeTab === "listings" ? (
+                  <Button size="sm" onClick={() => setListingDialog({ open: true })}>
+                    <Plus className="h-4 w-4 mr-1" /> Add Listing
+                  </Button>
+                ) : (
+                  <Button size="sm" onClick={() => setCategoryDialog({ open: true })}>
+                    <Plus className="h-4 w-4 mr-1" /> Add Category
+                  </Button>
+                )}
+              </div>
+            }
+          />
         </div>
 
         {/* Stats */}

@@ -55,6 +55,8 @@ import {
 } from "@/components/ui/table";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import { TopNav } from "@/components/layout/top-nav";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { ThemeSwitch } from "@/components/theme-switch";
@@ -273,6 +275,7 @@ function TerangoStoreOrders() {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+  const [cancelConfirm, setCancelConfirm] = useState<string | null>(null);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [assignDriverOpen, setAssignDriverOpen] = useState(false);
   const [selectedDriverId, setSelectedDriverId] = useState("");
@@ -495,8 +498,10 @@ function TerangoStoreOrders() {
         toast.error("Order must be PAID before you can begin processing");
         return;
       }
-      if (status === "CANCELLED" && !window.confirm("Cancel this order?"))
+      if (status === "CANCELLED") {
+        setCancelConfirm(status);
         return;
+      }
       updateStatusMutation.mutate({ orderId: selectedOrder.id, status });
     }
   };
@@ -522,44 +527,35 @@ function TerangoStoreOrders() {
 
       <Main>
         <div className="space-y-6">
-          {/* Header */}
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="rounded-lg bg-gradient-to-br from-orange-500 to-orange-600 p-3">
-                <Crown className="h-6 w-6 text-white" />
+          <PageHeader
+            title="Store Orders"
+            description="Manage TeranGO Official Store orders"
+            icon={Crown}
+            actions={
+              <div className="flex items-center gap-3">
+                {/* Connection Status */}
+                <div className="flex items-center gap-2">
+                  {isConnected ? (
+                    <>
+                      <Wifi className="h-4 w-4 text-green-500" />
+                      <span className="text-muted-foreground text-sm">Live</span>
+                    </>
+                  ) : (
+                    <>
+                      <WifiOff className="h-4 w-4 text-orange-500" />
+                      <span className="text-muted-foreground text-sm">
+                        Offline
+                      </span>
+                    </>
+                  )}
+                </div>
+                <Button onClick={() => refetch()} variant="outline" size="sm">
+                  <RefreshCw className="mr-2 h-4 w-4" />
+                  Refresh
+                </Button>
               </div>
-              <div>
-                <h1 className="text-3xl font-bold tracking-tight">
-                  Store Orders
-                </h1>
-                <p className="text-muted-foreground">
-                  Manage TeranGO Official Store orders
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              {/* Connection Status */}
-              <div className="flex items-center gap-2">
-                {isConnected ? (
-                  <>
-                    <Wifi className="h-4 w-4 text-green-500" />
-                    <span className="text-muted-foreground text-sm">Live</span>
-                  </>
-                ) : (
-                  <>
-                    <WifiOff className="h-4 w-4 text-orange-500" />
-                    <span className="text-muted-foreground text-sm">
-                      Offline
-                    </span>
-                  </>
-                )}
-              </div>
-              <Button onClick={() => refetch()} variant="outline" size="sm">
-                <RefreshCw className="mr-2 h-4 w-4" />
-                Refresh
-              </Button>
-            </div>
-          </div>
+            }
+          />
 
           {/* Stats Cards */}
           <div className="grid gap-4 md:grid-cols-5">
@@ -1394,6 +1390,25 @@ function TerangoStoreOrders() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <ConfirmDialog
+        open={!!cancelConfirm}
+        onOpenChange={(open) => !open && setCancelConfirm(null)}
+        title="Cancel this order?"
+        desc="The customer will be notified that their order was cancelled."
+        confirmText="Cancel order"
+        destructive
+        isLoading={updateStatusMutation.isPending}
+        handleConfirm={() => {
+          if (selectedOrder && cancelConfirm) {
+            updateStatusMutation.mutate({
+              orderId: selectedOrder.id,
+              status: cancelConfirm,
+            });
+          }
+          setCancelConfirm(null);
+        }}
+      />
     </>
   );
 }

@@ -71,6 +71,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -1011,6 +1012,11 @@ function KerSpacePage() {
 
       <Main>
         <div className="space-y-6">
+        <PageHeader
+          title="KerSpace"
+          description="Property listings, inquiries and appointments for sale and rent"
+          icon={Building2}
+        />
         {/* ── Stats Row ──────────────────────────────────────────────────────── */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <StatCard

@@ -73,6 +73,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
 import { TopNav } from "@/components/layout/top-nav";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { ThemeSwitch } from "@/components/theme-switch";
@@ -554,15 +555,11 @@ function TeranProPage() {
 
       <Main>
         <div className="space-y-6">
-        {/* Page Header */}
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">TeranPro Professional Services</h1>
-            <p className="text-muted-foreground text-sm mt-1">
-              Manage professional service listings with GPS locations
-            </p>
-          </div>
-        </div>
+        <PageHeader
+          title="TeranPro Professional Services"
+          description="Manage professional service listings with GPS locations"
+          icon={Briefcase}
+        />
 
         {/* Stats cards */}
         {(() => {

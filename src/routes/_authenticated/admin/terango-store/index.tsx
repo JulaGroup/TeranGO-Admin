@@ -28,6 +28,7 @@ import {
 import { Skeleton } from '@/components/ui/skeleton'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
+import { PageHeader } from '@/components/page-header'
 import { TopNav } from '@/components/layout/top-nav'
 import { ProfileDropdown } from '@/components/profile-dropdown'
 import { ThemeSwitch } from '@/components/theme-switch'
@@ -236,26 +237,17 @@ function TerangoStoreDashboard() {
 
       <Main>
         <div className='space-y-6'>
-          {/* Header */}
-          <div className='flex items-center justify-between'>
-            <div className='flex items-center gap-3'>
-              <div className='rounded-lg bg-gradient-to-br from-orange-500 to-orange-600 p-3'>
-                <Crown className='h-6 w-6 text-white' />
-              </div>
-              <div>
-                <h1 className='text-3xl font-bold tracking-tight'>
-                  TeranGO Official Store
-                </h1>
-                <p className='text-muted-foreground'>
-                  Manage your official store products and orders
-                </p>
-              </div>
-            </div>
-            <Button variant='outline' onClick={() => refetch()}>
-              <RefreshCw className='mr-2 h-4 w-4' />
-              Refresh
-            </Button>
-          </div>
+          <PageHeader
+            title='TeranGO Official Store'
+            description='Manage your official store products and orders'
+            icon={Crown}
+            actions={
+              <Button variant='outline' onClick={() => refetch()}>
+                <RefreshCw className='mr-2 h-4 w-4' />
+                Refresh
+              </Button>
+            }
+          />
 
           {/* Stats Grid */}
           <div className='grid gap-4 md:grid-cols-2 lg:grid-cols-4'>

@@ -5,6 +5,7 @@ import { RefreshCw, Ticket, Search } from "lucide-react";
 import { adminApi } from "@/lib/api";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
+import { PageHeader } from "@/components/page-header";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { Badge } from "@/components/ui/badge";
@@ -74,26 +75,25 @@ function EventTicketsPage() {
       </Header>
 
       <Main>
-        <div className="mb-6 flex items-center justify-between">
-          <div>
-            <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
-              <Ticket className="h-6 w-6 text-orange-500" /> Event Tickets
-            </h1>
-            <p className="text-muted-foreground text-sm mt-1">
-              Every ticket sold across all events.
-            </p>
-          </div>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => refetch()}
-            disabled={isFetching}
-          >
-            <RefreshCw
-              className={`mr-2 h-4 w-4 ${isFetching ? "animate-spin" : ""}`}
-            />
-            Refresh
-          </Button>
+        <div className="mb-6">
+          <PageHeader
+            title="Event Tickets"
+            description="Every ticket sold across all events."
+            icon={Ticket}
+            actions={
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => refetch()}
+                disabled={isFetching}
+              >
+                <RefreshCw
+                  className={`mr-2 h-4 w-4 ${isFetching ? "animate-spin" : ""}`}
+                />
+                Refresh
+              </Button>
+            }
+          />
         </div>
 
         {/* Stat tiles */}
