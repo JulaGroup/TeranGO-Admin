@@ -83,7 +83,7 @@ export const sidebarData: SidebarData = {
         },
         {
           title: "Drivers",
-          url: "/drivers",
+          url: "/admin/drivers",
           icon: Truck,
         },
       ],
@@ -140,7 +140,7 @@ export const sidebarData: SidebarData = {
         },
         {
           title: "Express Delivery",
-          url: "/express",
+          url: "/admin/express",
           icon: Zap,
         },
         {
@@ -212,12 +212,12 @@ export const sidebarData: SidebarData = {
       items: [
         {
           title: "Analytics",
-          url: "/analytics",
+          url: "/admin/analytics",
           icon: BarChart3,
         },
         {
           title: "Reports",
-          url: "/reports",
+          url: "/admin/reports",
           icon: ReceiptText,
         },
         {

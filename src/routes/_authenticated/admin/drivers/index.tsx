@@ -21,6 +21,9 @@ import {
   UserPlus,
   DollarSign,
   Clock,
+  Ban,
+  CheckCircle2,
+  Truck,
 } from "lucide-react";
 import { toast } from "sonner";
 import { adminApi } from "@/lib/api";
@@ -66,22 +69,17 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Label } from "@/components/ui/label";
-import { ConfigDrawer } from "@/components/config-drawer";
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
-import { TopNav } from "@/components/layout/top-nav";
 import { ProfileDropdown } from "@/components/profile-dropdown";
-import { Search as SearchInput } from "@/components/search";
 import { ThemeSwitch } from "@/components/theme-switch";
+import { PageHeader } from "@/components/page-header";
+import { StatusBadge } from "@/components/status-badge";
+import { VehicleIcon, vehicleLabel } from "@/components/vehicle-icon";
+import { ConfirmDialog } from "@/components/confirm-dialog";
+import { PasswordInput } from "@/components/password-input";
 import { DriverMap } from "@/components/driver-map";
 import type { Driver } from "@/lib/types";
-
-const topNav = [
-  { title: "Overview", href: "/admin", isActive: false },
-  { title: "Drivers", href: "/admin/drivers", isActive: true },
-  { title: "Vendors", href: "/admin/vendors", isActive: false },
-  { title: "Settings", href: "#", isActive: false },
-];
 
 // Cloudinary configuration
 const CLOUDINARY_CLOUD_NAME = "dkpi5ij2t";
@@ -104,6 +102,14 @@ function DriversPage() {
   const [isUploading, setIsUploading] = useState(false);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [isCreateUploading, setIsCreateUploading] = useState(false);
+  // Quick suspend / reactivate confirm target
+  const [statusTarget, setStatusTarget] = useState<{
+    driver: Driver;
+    next: "suspended" | "approved";
+  } | null>(null);
+  // Reset-password dialog target (replaces the old window.prompt)
+  const [resetTarget, setResetTarget] = useState<Driver | null>(null);
+  const [resetPwd, setResetPwd] = useState("");
   const [createForm, setCreateForm] = useState({
     name: "",
     email: "",
@@ -286,10 +292,32 @@ function DriversPage() {
           : "Driver password reset successfully",
         { duration: 10000 },
       );
+      setResetTarget(null);
+      setResetPwd("");
     },
     onError: (error: any) => {
       toast.error(
         error?.response?.data?.error || "Failed to reset driver password",
+      );
+    },
+  });
+
+  // Suspend / reactivate a driver in one click (via the standard driver update)
+  const statusMutation = useMutation({
+    mutationFn: ({ driverId, status }: { driverId: string; status: string }) =>
+      adminApi.updateDriver(driverId, { status }),
+    onSuccess: (_data, vars) => {
+      toast.success(
+        vars.status === "suspended"
+          ? "Driver suspended"
+          : "Driver reactivated",
+      );
+      queryClient.invalidateQueries({ queryKey: ["drivers"] });
+      setStatusTarget(null);
+    },
+    onError: (error: any) => {
+      toast.error(
+        error.response?.data?.message || "Failed to update driver status",
       );
     },
   });
@@ -418,84 +446,38 @@ function DriversPage() {
     }
   };
 
-  const handleResetDriverPassword = (driver: Driver) => {
-    const driverId = (driver.id || (driver as any)._id) as string;
+  const confirmResetPassword = () => {
+    if (!resetTarget) return;
+    const driverId = (resetTarget.id || (resetTarget as any)._id) as string;
     if (!driverId) {
       toast.error("Invalid driver record");
       return;
     }
-
-    const passwordInput = window.prompt(
-      "Enter a new password for this driver. Leave blank to auto-generate one.",
-      "",
-    );
-
-    if (passwordInput === null) return;
-
-    const normalized = passwordInput.trim();
+    const normalized = resetPwd.trim();
     if (normalized && normalized.length < 4) {
       toast.error("Password must be at least 4 characters");
       return;
     }
-
     resetPasswordMutation.mutate({
       driverId,
       newPassword: normalized || undefined,
     });
   };
 
-  const getStatusBadge = (status: string) => {
-    switch (status) {
-      case "approved":
-        return (
-          <Badge className="bg-emerald-500 hover:bg-emerald-600 text-white shadow-sm">
-            Approved
-          </Badge>
-        );
-      case "pending":
-        return (
-          <Badge
-            variant="outline"
-            className="border-amber-400 text-amber-600 bg-amber-50 dark:bg-amber-950/20"
-          >
-            Pending
-          </Badge>
-        );
-      case "rejected":
-        return <Badge variant="destructive">Rejected</Badge>;
-      case "suspended":
-        return <Badge variant="secondary">Suspended</Badge>;
-      default:
-        return <Badge variant="outline">{status}</Badge>;
-    }
-  };
+  const getStatusBadge = (status: string) => <StatusBadge status={status} />;
 
-  const getAvailabilityBadge = (isAvailable: boolean, isOnline: boolean) => {
-    if (!isOnline) {
-      return <Badge variant="secondary">Offline</Badge>;
-    }
-    return isAvailable ? (
-      <Badge className="bg-emerald-500 hover:bg-emerald-600 text-white shadow-sm">
-        Available
-      </Badge>
+  const getAvailabilityBadge = (isAvailable: boolean, isOnline: boolean) =>
+    !isOnline ? (
+      <StatusBadge status="offline" />
     ) : (
-      <Badge
-        variant="outline"
-        className="border-amber-400 text-amber-600 bg-amber-50 dark:bg-amber-950/20"
-      >
-        Busy
-      </Badge>
+      <StatusBadge status={isAvailable ? "available" : "busy"} />
     );
-  };
 
   return (
     <>
       <Header>
-        <TopNav links={topNav} />
-        <div className="ms-auto flex items-center space-x-4">
-          <SearchInput />
+        <div className="ms-auto flex items-center gap-2">
           <ThemeSwitch />
-          <ConfigDrawer />
           <ProfileDropdown />
         </div>
       </Header>
@@ -503,14 +485,11 @@ function DriversPage() {
       <Main>
         <div className="space-y-6">
           {/* Header */}
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight">Drivers</h1>
-              <p className="text-muted-foreground text-sm mt-1">
-                Manage all delivery drivers and applications
-              </p>
-            </div>
-            <div className="flex gap-2">
+          <PageHeader
+            title="Drivers"
+            description="Manage all delivery drivers and applications"
+            icon={Truck}
+            actions={
               <Button
                 onClick={() => setIsCreateOpen(true)}
                 className="flex items-center gap-2"
@@ -518,8 +497,8 @@ function DriversPage() {
                 <UserPlus className="h-4 w-4" />
                 Create Driver
               </Button>
-            </div>
-          </div>
+            }
+          />
 
           {/* Real-Time Driver Map */}
           <DriverMap className="mb-6" height="500px" />
@@ -663,7 +642,7 @@ function DriversPage() {
                 </div>
               ) : filteredDrivers && filteredDrivers.length > 0 ? (
                 <div className="overflow-x-auto">
-                  <Table>
+                  <Table className="min-w-[960px]">
                     <TableHeader>
                       <TableRow className="bg-muted/50 hover:bg-muted/50">
                         <TableHead>Driver</TableHead>
@@ -728,44 +707,26 @@ function DriversPage() {
                             </div>
                           </TableCell>
                           <TableCell>
-                            <div className="text-sm">
-                              <div className="flex items-center gap-2">
-                                <span className="text-lg">
-                                  {(() => {
-                                    const vehicleType =
-                                      driver.vehicleType || "BIKE";
-                                    const vehicleEmojis: {
-                                      [key: string]: string;
-                                    } = {
-                                      BIKE: "🏍️",
-                                      KEKE_CARGO: "🛺",
-                                      CAR: "🚗",
-                                      VAN: "🚐",
-                                      LORRY: "🚚",
-                                    };
-                                    return vehicleEmojis[vehicleType] || "🚛";
-                                  })()}
-                                </span>
-                                <div>
-                                  <p className="font-medium text-sm">
-                                    {(driver.vehicleType || "BIKE").replace(
-                                      "_",
-                                      " ",
-                                    )}
-                                  </p>
+                            <div className="flex items-center gap-2.5">
+                              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                                <VehicleIcon type={driver.vehicleType} />
+                              </span>
+                              <div>
+                                <p className="font-medium text-sm">
+                                  {vehicleLabel(driver.vehicleType)}
+                                </p>
+                                <p className="text-muted-foreground text-xs">
+                                  {driver.vehicleNo ||
+                                    driver.vehicleNumber ||
+                                    "No plate"}
+                                </p>
+                                {(driver.vehicleColor ||
+                                  driver.vehicle_color) && (
                                   <p className="text-muted-foreground text-xs">
-                                    {driver.vehicleNo ||
-                                      driver.vehicleNumber ||
-                                      "No plate"}
+                                    {driver.vehicleColor ||
+                                      driver.vehicle_color}
                                   </p>
-                                  {(driver.vehicleColor ||
-                                    driver.vehicle_color) && (
-                                    <p className="text-muted-foreground text-xs">
-                                      {driver.vehicleColor ||
-                                        driver.vehicle_color}
-                                    </p>
-                                  )}
-                                </div>
+                                )}
                               </div>
                             </div>
                           </TableCell>
@@ -850,14 +811,42 @@ function DriversPage() {
                                   Edit Driver
                                 </DropdownMenuItem>
                                 <DropdownMenuItem
-                                  onClick={() =>
-                                    handleResetDriverPassword(driver)
-                                  }
-                                  disabled={resetPasswordMutation.isPending}
+                                  onClick={() => {
+                                    setResetPwd("");
+                                    setResetTarget(driver);
+                                  }}
                                 >
                                   <KeyRound className="mr-2 h-4 w-4" />
                                   Reset Password
                                 </DropdownMenuItem>
+                                <DropdownMenuSeparator />
+                                {String(driver.status).toLowerCase() ===
+                                "suspended" ? (
+                                  <DropdownMenuItem
+                                    onClick={() =>
+                                      setStatusTarget({
+                                        driver,
+                                        next: "approved",
+                                      })
+                                    }
+                                  >
+                                    <CheckCircle2 className="mr-2 h-4 w-4 text-emerald-600" />
+                                    Reactivate Driver
+                                  </DropdownMenuItem>
+                                ) : (
+                                  <DropdownMenuItem
+                                    className="text-destructive focus:text-destructive"
+                                    onClick={() =>
+                                      setStatusTarget({
+                                        driver,
+                                        next: "suspended",
+                                      })
+                                    }
+                                  >
+                                    <Ban className="mr-2 h-4 w-4" />
+                                    Suspend Driver
+                                  </DropdownMenuItem>
+                                )}
                                 {driver.status === "pending" && (
                                   <>
                                     <DropdownMenuItem
@@ -1706,6 +1695,79 @@ function DriversPage() {
               </div>
             </DialogContent>
           </Dialog>
+
+          {/* Suspend / Reactivate confirm */}
+          <ConfirmDialog
+            open={!!statusTarget}
+            onOpenChange={(open) => {
+              if (!open) setStatusTarget(null);
+            }}
+            title={
+              statusTarget?.next === "suspended"
+                ? "Suspend this driver?"
+                : "Reactivate this driver?"
+            }
+            desc={
+              statusTarget?.next === "suspended"
+                ? `${
+                    statusTarget?.driver?.name ||
+                    statusTarget?.driver?.user?.fullName ||
+                    "This driver"
+                  } will stop receiving new deliveries and be taken offline until you reactivate them.`
+                : `${
+                    statusTarget?.driver?.name ||
+                    statusTarget?.driver?.user?.fullName ||
+                    "This driver"
+                  } will be able to go online and receive deliveries again.`
+            }
+            destructive={statusTarget?.next === "suspended"}
+            confirmText={
+              statusTarget?.next === "suspended" ? "Suspend" : "Reactivate"
+            }
+            isLoading={statusMutation.isPending}
+            handleConfirm={() => {
+              if (!statusTarget) return;
+              const driverId = (statusTarget.driver.id ||
+                (statusTarget.driver as any)._id) as string;
+              statusMutation.mutate({
+                driverId,
+                status: statusTarget.next,
+              });
+            }}
+          />
+
+          {/* Reset password */}
+          <ConfirmDialog
+            open={!!resetTarget}
+            onOpenChange={(open) => {
+              if (!open) {
+                setResetTarget(null);
+                setResetPwd("");
+              }
+            }}
+            title="Reset driver password"
+            desc={`Set a new password for ${
+              resetTarget?.name ||
+              resetTarget?.user?.fullName ||
+              "this driver"
+            }, or leave it blank to auto-generate one.`}
+            confirmText="Reset Password"
+            isLoading={resetPasswordMutation.isPending}
+            handleConfirm={confirmResetPassword}
+          >
+            <div className="space-y-2">
+              <Label htmlFor="reset-driver-password">
+                New password (optional)
+              </Label>
+              <PasswordInput
+                id="reset-driver-password"
+                value={resetPwd}
+                onChange={(e) => setResetPwd(e.target.value)}
+                placeholder="Leave blank to auto-generate"
+                autoComplete="new-password"
+              />
+            </div>
+          </ConfirmDialog>
         </div>
       </Main>
     </>
