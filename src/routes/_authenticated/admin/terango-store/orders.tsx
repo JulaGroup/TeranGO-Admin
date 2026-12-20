@@ -169,50 +169,50 @@ const TS_STATUS_CONFIG: Record<
 > = {
   PENDING: {
     label: "Pending",
-    color: "text-orange-700",
-    bg: "bg-orange-50 border-orange-200",
+    color: "text-orange-700 dark:text-orange-400",
+    bg: "bg-orange-50 border-orange-200 dark:bg-orange-500/10 dark:border-orange-500/30",
     icon: <Clock className="w-3 h-3" />,
   },
   ACCEPTED: {
     label: "Accepted",
-    color: "text-blue-700",
-    bg: "bg-blue-50 border-blue-200",
+    color: "text-blue-700 dark:text-blue-400",
+    bg: "bg-blue-50 border-blue-200 dark:bg-blue-500/10 dark:border-blue-500/30",
     icon: <CheckCircle className="w-3 h-3" />,
   },
   PROCESSING: {
     label: "Processing",
-    color: "text-purple-700",
-    bg: "bg-purple-50 border-purple-200",
+    color: "text-purple-700 dark:text-purple-400",
+    bg: "bg-purple-50 border-purple-200 dark:bg-purple-500/10 dark:border-purple-500/30",
     icon: <Package className="w-3 h-3" />,
   },
   PREPARING: {
     label: "Preparing",
-    color: "text-yellow-700",
-    bg: "bg-yellow-50 border-yellow-200",
+    color: "text-yellow-700 dark:text-yellow-400",
+    bg: "bg-yellow-50 border-yellow-200 dark:bg-yellow-500/10 dark:border-yellow-500/30",
     icon: <ChefHat className="w-3 h-3" />,
   },
   READY: {
     label: "Ready",
-    color: "text-green-700",
-    bg: "bg-green-50 border-green-200",
+    color: "text-green-700 dark:text-green-400",
+    bg: "bg-green-50 border-green-200 dark:bg-green-500/10 dark:border-green-500/30",
     icon: <ShoppingBag className="w-3 h-3" />,
   },
   DISPATCHED: {
     label: "Dispatched",
-    color: "text-indigo-700",
-    bg: "bg-indigo-50 border-indigo-200",
+    color: "text-indigo-700 dark:text-indigo-400",
+    bg: "bg-indigo-50 border-indigo-200 dark:bg-indigo-500/10 dark:border-indigo-500/30",
     icon: <Truck className="w-3 h-3" />,
   },
   DELIVERED: {
     label: "Delivered",
-    color: "text-gray-700",
-    bg: "bg-gray-50 border-gray-200",
+    color: "text-gray-700 dark:text-gray-300",
+    bg: "bg-gray-50 border-gray-200 dark:bg-gray-500/10 dark:border-gray-500/30",
     icon: <CheckCircle className="w-3 h-3" />,
   },
   CANCELLED: {
     label: "Cancelled",
-    color: "text-red-700",
-    bg: "bg-red-50 border-red-200",
+    color: "text-red-700 dark:text-red-400",
+    bg: "bg-red-50 border-red-200 dark:bg-red-500/10 dark:border-red-500/30",
     icon: <XCircle className="w-3 h-3" />,
   },
 };
@@ -458,7 +458,7 @@ function TerangoStoreOrders() {
     return (
       <Badge
         variant="outline"
-        className={`flex items-center gap-1 ${colorMap[status] || "bg-gray-100 text-gray-700"}`}
+        className={`flex items-center gap-1 ${colorMap[status] || "bg-muted text-muted-foreground"}`}
       >
         <Icon className="h-3 w-3" />
         {statusConfig?.label || status}
@@ -984,8 +984,8 @@ function TerangoStoreOrders() {
               {/* Weight & Vehicle Analysis */}
               {(selectedOrder.totalWeightKg ||
                 selectedOrder.requiredVehicleType) && (
-                <div className="border rounded-lg p-4 bg-gradient-to-r from-orange-50 to-amber-50">
-                  <h4 className="font-semibold mb-3 text-gray-800 flex items-center gap-2">
+                <div className="border rounded-lg p-4 bg-gradient-to-r from-orange-50 to-amber-50 dark:from-orange-500/10 dark:to-amber-500/10">
+                  <h4 className="font-semibold mb-3 text-foreground flex items-center gap-2">
                     <svg
                       className="h-4 w-4 text-orange-600"
                       fill="currentColor"
@@ -1006,12 +1006,12 @@ function TerangoStoreOrders() {
                             {selectedOrder.totalWeightKg}kg
                           </span>
                           {selectedOrder.totalWeightKg > 25 && (
-                            <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded">
+                            <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded dark:bg-yellow-500/15 dark:text-yellow-300">
                               Heavy
                             </span>
                           )}
                           {selectedOrder.totalWeightKg <= 25 && (
-                            <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded">
+                            <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded dark:bg-green-500/15 dark:text-green-300">
                               Light
                             </span>
                           )}
@@ -1038,7 +1038,7 @@ function TerangoStoreOrders() {
                           </span>
                           <Badge
                             variant="outline"
-                            className="bg-orange-100 text-orange-700 border-orange-300"
+                            className="bg-orange-100 text-orange-700 border-orange-300 dark:bg-orange-500/15 dark:text-orange-300 dark:border-orange-500/30"
                           >
                             Recommended
                           </Badge>
@@ -1051,9 +1051,9 @@ function TerangoStoreOrders() {
 
               {/* Enhanced Driver Profile Display */}
               {selectedOrder.driver && (
-                <div className="border rounded-lg p-4 bg-gradient-to-r from-blue-50 to-indigo-50">
+                <div className="border rounded-lg p-4 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-500/10 dark:to-indigo-500/10">
                   <div className="flex items-center justify-between mb-3">
-                    <h4 className="font-semibold text-gray-800 flex items-center gap-2">
+                    <h4 className="font-semibold text-foreground flex items-center gap-2">
                       <Truck className="h-4 w-4 text-blue-600" />
                       Assigned Driver
                     </h4>
@@ -1073,7 +1073,7 @@ function TerangoStoreOrders() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="text-xs text-red-600 border-red-200 hover:bg-red-50"
+                        className="text-xs text-red-600 border-red-200 hover:bg-red-50 dark:text-red-400 dark:border-red-500/30 dark:hover:bg-red-500/10"
                         disabled={unassignDriverMutation.isPending}
                         onClick={() =>
                           unassignDriverMutation.mutate(selectedOrder.id)
@@ -1116,20 +1116,20 @@ function TerangoStoreOrders() {
                     {/* Driver Details */}
                     <div className="flex-1 space-y-2">
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-gray-800">
+                        <span className="font-semibold text-foreground">
                           {selectedOrder.driver.name}
                         </span>
                         {selectedOrder.driver.isAvailable && (
                           <Badge
                             variant="outline"
-                            className="bg-green-100 text-green-700 border-green-300"
+                            className="bg-green-100 text-green-700 border-green-300 dark:bg-green-500/15 dark:text-green-300 dark:border-green-500/30"
                           >
                             Available
                           </Badge>
                         )}
                       </div>
 
-                      <div className="text-sm text-gray-600 space-y-1">
+                      <div className="text-sm text-muted-foreground space-y-1">
                         <div className="flex items-center gap-1">
                           <span className="text-muted-foreground">📞</span>
                           <span>{selectedOrder.driver.phone}</span>
@@ -1145,7 +1145,7 @@ function TerangoStoreOrders() {
                               )}
                             </span>
                             {selectedOrder.driver.vehicleNumber && (
-                              <span className="text-xs bg-gray-100 px-2 py-0.5 rounded ml-2">
+                              <span className="text-xs bg-muted px-2 py-0.5 rounded ml-2">
                                 {selectedOrder.driver.vehicleNumber}
                               </span>
                             )}
@@ -1178,18 +1178,18 @@ function TerangoStoreOrders() {
                 );
                 if (transitions.length === 0) return null;
                 return (
-                  <div className="rounded-xl border border-gray-100 overflow-hidden">
-                    <div className="px-4 py-2.5 bg-gray-50 border-b border-gray-100 flex items-center justify-between">
-                      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">
+                  <div className="rounded-xl border overflow-hidden">
+                    <div className="px-4 py-2.5 bg-muted/50 border-b flex items-center justify-between">
+                      <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                         Update Status
                       </p>
-                      <div className="flex items-center gap-1 text-xs text-gray-400">
+                      <div className="flex items-center gap-1 text-xs text-muted-foreground">
                         <span>Current:</span>
                         <span
                           className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold border ${
                             TS_STATUS_CONFIG[selectedOrder.status]?.bg ??
-                            "bg-gray-50 border-gray-200"
-                          } ${TS_STATUS_CONFIG[selectedOrder.status]?.color ?? "text-gray-600"}`}
+                            "bg-muted border-border"
+                          } ${TS_STATUS_CONFIG[selectedOrder.status]?.color ?? "text-foreground"}`}
                         >
                           {TS_STATUS_CONFIG[selectedOrder.status]?.icon}
                           {TS_STATUS_CONFIG[selectedOrder.status]?.label ??
@@ -1199,7 +1199,7 @@ function TerangoStoreOrders() {
                     </div>
                     {selectedOrder.isGiftOrder &&
                       transitions.includes("DELIVERED") && (
-                        <p className="px-4 pt-3 text-xs font-medium text-pink-700">
+                        <p className="px-4 pt-3 text-xs font-medium text-pink-700 dark:text-pink-300">
                           🎁 Gift order: confirm delivery with the driver via
                           Slack, then click Delivered.
                         </p>
@@ -1215,7 +1215,7 @@ function TerangoStoreOrders() {
                             disabled={updateStatusMutation.isPending}
                             className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold border transition-all disabled:opacity-50 ${
                               isCancel
-                                ? "border-red-200 bg-red-50 text-red-600 hover:bg-red-100"
+                                ? "border-red-200 bg-red-50 text-red-600 hover:bg-red-100 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/20"
                                 : "border-amber-300 bg-amber-500 text-white hover:bg-amber-600 shadow-sm"
                             }`}
                           >
@@ -1227,7 +1227,7 @@ function TerangoStoreOrders() {
                       })}
                     </div>
                     {isPaid && (
-                      <p className="px-4 pb-3 text-xs text-gray-400">
+                      <p className="px-4 pb-3 text-xs text-muted-foreground">
                         Cancellation disabled — payment already received.
                       </p>
                     )}
@@ -1262,7 +1262,7 @@ function TerangoStoreOrders() {
           <div className="space-y-4">
             {/* Required Vehicle Type Banner */}
             {selectedOrder?.requiredVehicleType && (
-              <div className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2">
+              <div className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 dark:border-amber-500/30 dark:bg-amber-500/10">
                 <span className="text-lg">
                   {selectedOrder.requiredVehicleType === "BIKE" && "🏍️"}
                   {selectedOrder.requiredVehicleType === "KEKE_CARGO" && "🛺"}
@@ -1334,7 +1334,7 @@ function TerangoStoreOrders() {
                             <div className="flex items-center gap-2">
                               <span className="font-medium">{driverName}</span>
                               {driver.vehicleType && (
-                                <span className="text-xs bg-gray-100 px-2 py-0.5 rounded">
+                                <span className="text-xs bg-muted px-2 py-0.5 rounded">
                                   {driver.vehicleType === "BIKE" && "🏍️ Bike"}
                                   {driver.vehicleType === "KEKE_CARGO" &&
                                     "🛺 Keke"}
@@ -1356,7 +1356,7 @@ function TerangoStoreOrders() {
                                 ></span>
                               )}
                             </div>
-                            <div className="text-xs text-gray-500">
+                            <div className="text-xs text-muted-foreground">
                               {driver.phone ||
                                 driver.user?.phone ||
                                 driver.user?.phoneNumber ||

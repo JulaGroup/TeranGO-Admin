@@ -57,10 +57,10 @@ const CONDITIONS = [
 ];
 
 const CONDITION_COLORS: Record<string, string> = {
-  NEW: "bg-green-100 text-green-800",
-  USED_LIKE_NEW: "bg-blue-100 text-blue-800",
-  USED_GOOD: "bg-yellow-100 text-yellow-800",
-  USED_FAIR: "bg-orange-100 text-orange-800",
+  NEW: "bg-green-100 text-green-800 dark:bg-green-500/15 dark:text-green-300",
+  USED_LIKE_NEW: "bg-blue-100 text-blue-800 dark:bg-blue-500/15 dark:text-blue-300",
+  USED_GOOD: "bg-yellow-100 text-yellow-800 dark:bg-yellow-500/15 dark:text-yellow-300",
+  USED_FAIR: "bg-orange-100 text-orange-800 dark:bg-orange-500/15 dark:text-orange-300",
 };
 
 const fmtPrice = (n: number) => `D${n.toLocaleString("en-GM", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -621,7 +621,7 @@ function FurniturePage() {
                         {!item.isActive && <Badge variant="destructive" className="text-xs">Inactive</Badge>}
                       </div>
                       <div className="absolute top-2 right-2">
-                        <span className={cn("text-xs font-semibold px-2 py-0.5 rounded-full", CONDITION_COLORS[item.condition] ?? "bg-gray-100 text-gray-700")}>
+                        <span className={cn("text-xs font-semibold px-2 py-0.5 rounded-full", CONDITION_COLORS[item.condition] ?? "bg-muted text-muted-foreground")}>
                           {CONDITIONS.find((c) => c.value === item.condition)?.label ?? item.condition}
                         </span>
                       </div>
@@ -701,7 +701,7 @@ function FurniturePage() {
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                 {categories.map((cat: any) => (
                   <Card key={cat.id} className="flex items-center gap-4 p-4">
-                    <div className="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center shrink-0 dark:bg-orange-500/10">
                       <Sofa className="h-6 w-6 text-orange-500" />
                     </div>
                     <div className="flex-1 min-w-0">

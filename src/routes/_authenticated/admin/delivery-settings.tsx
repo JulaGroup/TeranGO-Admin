@@ -731,7 +731,7 @@ function DeliverySettingsPage() {
                 {RATE_CARD_VEHICLES.map((v) => (
                   <div
                     key={v.key}
-                    className="p-4 border rounded-lg bg-orange-50/40 hover:bg-orange-50/70 transition-colors"
+                    className="p-4 border rounded-lg bg-orange-50/40 hover:bg-orange-50/70 transition-colors dark:bg-orange-500/5 dark:hover:bg-orange-500/10"
                   >
                     <div className="flex items-center gap-3 mb-3">
                       <div className="text-2xl">{v.emoji}</div>
@@ -778,7 +778,7 @@ function DeliverySettingsPage() {
               </div>
 
               <div className="rounded-lg border overflow-hidden">
-                <div className="bg-orange-50/60 px-4 py-2 border-b">
+                <div className="bg-orange-50/60 px-4 py-2 border-b dark:bg-orange-500/10">
                   <p className="text-sm font-medium">
                     Express preview — what a customer is actually quoted
                   </p>
@@ -862,8 +862,8 @@ function DeliverySettingsPage() {
               <div
                 className={`rounded-lg p-3 text-sm ${
                   getValue("weightPricingEnabled")
-                    ? "border border-green-200 bg-green-50 text-green-800"
-                    : "border border-yellow-200 bg-yellow-50 text-yellow-800"
+                    ? "border border-green-200 bg-green-50 text-green-800 dark:border-green-500/30 dark:bg-green-500/10 dark:text-green-300"
+                    : "border border-yellow-200 bg-yellow-50 text-yellow-800 dark:border-yellow-500/30 dark:bg-yellow-500/10 dark:text-yellow-300"
                 }`}
               >
                 <div className="flex items-center gap-2 font-medium">
@@ -982,7 +982,7 @@ function DeliverySettingsPage() {
                   <Label>Zone 1</Label>
                   <Badge
                     variant="outline"
-                    className="bg-green-50 text-green-700"
+                    className="bg-green-50 text-green-700 dark:bg-green-500/10 dark:text-green-300"
                   >
                     Serrekunda, Kanifing, Pipeline
                   </Badge>
@@ -1007,7 +1007,7 @@ function DeliverySettingsPage() {
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <Label>Zone 2</Label>
-                  <Badge variant="outline" className="bg-blue-50 text-blue-700">
+                  <Badge variant="outline" className="bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">
                     Bakau, Fajara, Kotu, Kololi
                   </Badge>
                 </div>
@@ -1033,7 +1033,7 @@ function DeliverySettingsPage() {
                   <Label>Zone 3</Label>
                   <Badge
                     variant="outline"
-                    className="bg-orange-50 text-orange-700"
+                    className="bg-orange-50 text-orange-700 dark:bg-orange-500/10 dark:text-orange-300"
                   >
                     Brusubi, Brufut, Sukuta
                   </Badge>
@@ -1749,7 +1749,7 @@ function DeliverySettingsPage() {
                   per driver.
                 </p>
                 {!isEditing && (
-                  <div className="rounded-md border border-orange-200 bg-orange-50 p-3 text-sm text-orange-800">
+                  <div className="rounded-md border border-orange-200 bg-orange-50 p-3 text-sm text-orange-800 dark:border-orange-500/30 dark:bg-orange-500/10 dark:text-orange-300">
                     Current: Driver gets{" "}
                     <strong>
                       {Math.round(
@@ -1842,7 +1842,7 @@ function DeliverySettingsPage() {
                 </div>
               </div>
               {getValue("noDriversModeEnabled") ? (
-                <div className="rounded-md border border-indigo-200 bg-indigo-50 p-3 text-sm text-indigo-800">
+                <div className="rounded-md border border-indigo-200 bg-indigo-50 p-3 text-sm text-indigo-800 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300">
                   Drivers will show as unavailable every day between the
                   selected hours.
                 </div>

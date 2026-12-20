@@ -190,7 +190,7 @@ function StaffAdvancesPage() {
                   <Badge
                     key={p.personName}
                     variant="outline"
-                    className="text-sm border-amber-300 bg-amber-50 text-amber-800"
+                    className="text-sm border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300"
                   >
                     {p.personName}: {formatGMD(p.amountOwed)}
                   </Badge>
@@ -275,11 +275,11 @@ function StaffAdvancesPage() {
                       </TableCell>
                       <TableCell>
                         {advance.status === "SETTLED" ? (
-                          <Badge className="bg-emerald-50 text-emerald-700 border-emerald-300">
+                          <Badge className="bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/30">
                             Settled
                           </Badge>
                         ) : (
-                          <Badge className="bg-amber-50 text-amber-700 border-amber-300">
+                          <Badge className="bg-amber-50 text-amber-700 border-amber-300 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30">
                             Owed
                           </Badge>
                         )}

@@ -1486,19 +1486,19 @@ function TeranProPage() {
                 <Badge
                   className={
                     selectedSvc.isActive
-                      ? "bg-green-100 text-green-700"
-                      : "bg-red-100 text-red-700"
+                      ? "bg-green-100 text-green-700 dark:bg-green-500/15 dark:text-green-300"
+                      : "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300"
                   }
                 >
                   {selectedSvc.isActive ? "Active" : "Inactive"}
                 </Badge>
                 {selectedSvc.isFeatured && (
-                  <Badge className="bg-yellow-100 text-yellow-700">
+                  <Badge className="bg-yellow-100 text-yellow-700 dark:bg-yellow-500/15 dark:text-yellow-300">
                     Featured
                   </Badge>
                 )}
                 {selectedSvc.isVerified && (
-                  <Badge className="bg-blue-100 text-blue-700">Verified</Badge>
+                  <Badge className="bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">Verified</Badge>
                 )}
               </div>
             </div>

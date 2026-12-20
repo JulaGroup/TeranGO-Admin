@@ -20,10 +20,10 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const STATUS_META: Record<string, { label: string; cls: string }> = {
-  PENDING: { label: "Pending", cls: "bg-amber-100 text-amber-800" },
-  APPROVED: { label: "Approved", cls: "bg-green-100 text-green-800" },
-  REJECTED: { label: "Rejected", cls: "bg-red-100 text-red-800" },
-  WAITING_LIST: { label: "Waitlisted", cls: "bg-slate-100 text-slate-700" },
+  PENDING: { label: "Pending", cls: "bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300" },
+  APPROVED: { label: "Approved", cls: "bg-green-100 text-green-800 dark:bg-green-500/15 dark:text-green-300" },
+  REJECTED: { label: "Rejected", cls: "bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300" },
+  WAITING_LIST: { label: "Waitlisted", cls: "bg-slate-100 text-slate-700 dark:bg-slate-500/15 dark:text-slate-300" },
 };
 
 export function AgentApplicationsTab() {

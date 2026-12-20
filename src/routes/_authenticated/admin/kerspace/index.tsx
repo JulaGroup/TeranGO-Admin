@@ -199,11 +199,11 @@ const LISTING_TYPE_COLORS: Record<ListingType, string> = {
     "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200",
 };
 const STATUS_COLORS: Record<PropertyStatus, string> = {
-  AVAILABLE: "bg-green-100 text-green-800",
-  UNDER_OFFER: "bg-yellow-100 text-yellow-800",
-  SOLD: "bg-gray-200 text-gray-700",
-  RENTED: "bg-gray-200 text-gray-700",
-  INACTIVE: "bg-red-100 text-red-700",
+  AVAILABLE: "bg-green-100 text-green-800 dark:bg-green-500/15 dark:text-green-300",
+  UNDER_OFFER: "bg-yellow-100 text-yellow-800 dark:bg-yellow-500/15 dark:text-yellow-300",
+  SOLD: "bg-gray-200 text-gray-700 dark:bg-gray-500/20 dark:text-gray-300",
+  RENTED: "bg-gray-200 text-gray-700 dark:bg-gray-500/20 dark:text-gray-300",
+  INACTIVE: "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300",
 };
 const formatPrice = (price: number, currency = "GMD") =>
   `${currency} ${price.toLocaleString()}`;
