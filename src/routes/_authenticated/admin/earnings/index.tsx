@@ -101,28 +101,30 @@ function StatCard({
   loading?: boolean;
 }) {
   return (
-    <Card className={`border-l-4 ${color} shadow-sm`}>
-      <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-sm font-medium text-muted-foreground">
+    <Card className="gap-0 p-3 shadow-sm sm:p-4">
+      <div className="flex items-center justify-between gap-2">
+        <p className="truncate text-xs font-medium text-muted-foreground">
           {title}
-        </CardTitle>
-        <Icon className="h-4 w-4 text-muted-foreground" />
-      </CardHeader>
-      <CardContent>
-        {loading ? (
-          <>
-            <Skeleton className="h-8 w-32 mb-1" />
-            <Skeleton className="h-4 w-24" />
-          </>
-        ) : (
-          <>
-            <div className="text-2xl font-bold tracking-tight">{value}</div>
-            {subtitle && (
-              <p className="text-xs text-muted-foreground mt-1">{subtitle}</p>
-            )}
-          </>
-        )}
-      </CardContent>
+        </p>
+        <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />
+      </div>
+      {loading ? (
+        <>
+          <Skeleton className="mt-1.5 h-6 w-28" />
+          <Skeleton className="mt-1 h-3 w-20" />
+        </>
+      ) : (
+        <>
+          <div className="mt-1.5 text-xl font-bold tracking-tight sm:text-2xl">
+            {value}
+          </div>
+          {subtitle && (
+            <p className="mt-0.5 text-[11px] leading-tight text-muted-foreground">
+              {subtitle}
+            </p>
+          )}
+        </>
+      )}
     </Card>
   );
 }
@@ -678,7 +680,7 @@ function FinancePage() {
           </Card>
 
           {/* Stat cards row */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
             <StatCard
               title="Gross Merchandise Value"
               value={formatGMD(ov?.gmv ?? 0)}

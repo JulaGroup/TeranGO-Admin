@@ -38,6 +38,7 @@ import {
 import { Header } from "@/components/layout/header";
 import { Main } from "@/components/layout/main";
 import { PageHeader } from "@/components/page-header";
+import { StatTile } from "@/components/stat-tile";
 import { TopNav } from "@/components/layout/top-nav";
 import { ProfileDropdown } from "@/components/profile-dropdown";
 import { Search } from "@/components/search";
@@ -182,54 +183,30 @@ function AdminPayoutsPage() {
             }
           />
 
-          <div className="grid gap-4 sm:grid-cols-3">
-            <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium text-muted-foreground">
-                  Paid
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="text-3xl font-bold text-green-600">
-                  {counts.data?.completed ?? "—"}
-                </div>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium text-muted-foreground">
-                  In flight
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="text-3xl font-bold">
-                  {counts.data?.processing ?? "—"}
-                </div>
-              </CardContent>
-            </Card>
-            <Card
-              className={
-                counts.data?.failed ? "border-red-300 bg-red-50/50" : undefined
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <StatTile
+              label="Paid"
+              value={counts.data?.completed ?? "—"}
+              icon={CheckCircle}
+              accent="emerald"
+            />
+            <StatTile
+              label="In flight"
+              value={counts.data?.processing ?? "—"}
+              icon={Clock}
+              accent="blue"
+            />
+            <StatTile
+              label="Failed"
+              value={counts.data?.failed ?? "—"}
+              hint={
+                counts.data?.failed
+                  ? "Fall back to manual settlement"
+                  : undefined
               }
-            >
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium text-muted-foreground">
-                  Failed
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div
-                  className={`text-3xl font-bold ${counts.data?.failed ? "text-red-600" : ""}`}
-                >
-                  {counts.data?.failed ?? "—"}
-                </div>
-                {!!counts.data?.failed && (
-                  <p className="mt-1 text-xs text-red-600">
-                    These vendors fall back to manual settlement.
-                  </p>
-                )}
-              </CardContent>
-            </Card>
+              icon={AlertTriangle}
+              accent={counts.data?.failed ? "red" : "muted"}
+            />
           </div>
 
           <Card>

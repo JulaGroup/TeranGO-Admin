@@ -65,7 +65,7 @@ const statusConfig: Record<string, { label: string; color: string; icon: React.E
 function StatValue({ value, prefix = "", loading }: { value?: number | string; prefix?: string; loading?: boolean }) {
   if (loading) return <Skeleton className="h-8 w-28 mt-1" />;
   return (
-    <p className="text-2xl font-bold tracking-tight mt-1">
+    <p className="text-xl font-bold tracking-tight mt-1 sm:text-2xl">
       {prefix}{typeof value === "number" ? value.toLocaleString() : (value ?? "—")}
     </p>
   );
@@ -85,14 +85,14 @@ function KpiCard({
 }) {
   return (
     <Card className="group hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
-      <CardContent className="p-5">
-        <div className="flex items-start justify-between">
+      <CardContent className="p-4 sm:p-5">
+        <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-medium text-muted-foreground">{title}</p>
+            <p className="truncate text-xs font-medium text-muted-foreground sm:text-sm">{title}</p>
             <StatValue value={value} prefix={prefix} loading={loading} />
           </div>
-          <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${bg} transition-transform group-hover:scale-110`}>
-            <Icon className={`h-5 w-5 ${color}`} />
+          <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11 ${bg} transition-transform group-hover:scale-110`}>
+            <Icon className={`h-4 w-4 sm:h-5 sm:w-5 ${color}`} />
           </div>
         </div>
       </CardContent>
@@ -234,7 +234,7 @@ export function Dashboard() {
           <TabsContent value="overview" className="space-y-6 mt-0">
 
             {/* ── Main KPIs (4 up) ── */}
-            <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-3 grid-cols-2 lg:grid-cols-4">
               <KpiCard
                 title="Total Revenue"
                 value={stats.totalRevenue}
